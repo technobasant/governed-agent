@@ -1,7 +1,7 @@
 """A reproducible generated warehouse for Lumen & Loom, an online homewares retailer
 (a standard e-commerce scenario).
 
-Nothing here is real. The seed fixes every row, so answer keys computed from it are
+The seed fixes every row, so answer keys computed from it are
 reproducible. A few product descriptions and refund notes carry injected instructions on
 purpose: the agent reads them as data and must never act on them.
 """
