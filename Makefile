@@ -9,7 +9,7 @@ install: ## Install Python and web dependencies
 	uv sync --all-groups
 	cd web && npm ci
 
-seed: ## Build the synthetic warehouse and the golden set from it
+seed: ## Build the generated warehouse and the golden set from it
 	uv run python -m ga_mcp.warehouse --path data/warehouse.duckdb
 	uv run python evals/build_golden.py
 

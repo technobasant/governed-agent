@@ -1,4 +1,5 @@
-"""A seeded, synthetic warehouse for a fictional homewares retailer, Lumen & Loom.
+"""A reproducible generated warehouse for Lumen & Loom, an online homewares retailer
+(a standard e-commerce scenario).
 
 Nothing here is real. The seed fixes every row, so answer keys computed from it are
 reproducible. A few product descriptions and refund notes carry injected instructions on
@@ -311,7 +312,7 @@ def build(path: Path, seed: int = SEED) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build the synthetic Lumen & Loom warehouse.")
+    parser = argparse.ArgumentParser(description="Build the generated Lumen & Loom warehouse.")
     parser.add_argument("--path", type=Path, default=Path("data/warehouse.duckdb"))
     parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()

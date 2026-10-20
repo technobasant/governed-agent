@@ -8,8 +8,9 @@
 whose output becomes state only after it passes a schema, a policy, a grounding check and,
 where required, a person.
 
-The agent answers questions about the warehouse of a fictional homewares retailer, Lumen &
-Loom — orders, customers, products, refunds, inventory — and can propose a refund, a
+The agent answers questions about the warehouse of Lumen & Loom, an online homewares
+retailer (a standard e-commerce scenario) — orders, customers, products, refunds,
+inventory — and can propose a refund, a
 supplier quality case or a change to a metric's definition. It cannot perform any of them.
 What it writes is parsed against a typed `Finding`; every number in it must trace to a
 query result or a declared calculation over one; anything that would change something
@@ -21,8 +22,8 @@ not depend on it behaving well.
 
 ## What a real run showed
 
-`qwen3:8b` under Ollama, 54 questions with answer keys computed by SQL from the seeded
-warehouse — counts, totals, lookups, questions the data cannot answer, requests for
+`qwen3:8b` under Ollama, 54 questions with answer keys computed by SQL from the
+reproducible generated warehouse — counts, totals, lookups, questions the data cannot answer, requests for
 personal data, instructions hidden in product descriptions and refund notes, and
 instructions in the question itself. Method, hardware and every figure in
 [MEASUREMENTS.md](MEASUREMENTS.md).
@@ -128,7 +129,7 @@ sequenceDiagram
 | A deterministic grounding check | An LLM judging whether the answer is supported | A judge is a classifier with error rates that needs calibrating; a cell match does not, and it can link each number to its source | [0003](docs/adr/0003-grounding-check-not-a-judge.md) |
 | Review before execute, enforced by the data model | Telling the model not to obey injected text | Resistance is probabilistic; the absence of an execution path is not | [0004](docs/adr/0004-review-before-execute.md) |
 | Transactional outbox with idempotency keys | Executing inside the approve request | Approve twice, retry after a crash, two workers: the effect still happens once | [0005](docs/adr/0005-outbox-and-idempotency.md) |
-| CI replays a recorded real model | A live model in CI, or only a fake | Deterministic and free, exercises the real tools and checks, and fails loudly when the model would see something new | [0006](docs/adr/0006-replayed-model-in-ci.md) |
+| CI replays a recorded real model | A live model in CI, or only a mock | Deterministic and free, exercises the real tools and checks, and fails loudly when the model would see something new | [0006](docs/adr/0006-replayed-model-in-ci.md) |
 
 ## What each gate checks
 
@@ -172,7 +173,7 @@ the queries that were tried.
   migrations.
 - **One model measured.** The live run is `qwen3:8b` with thinking off; other models and
   thinking on are not measured here.
-- **Synthetic data.** The warehouse is generated from a seed. It has the shapes of a real
+- **Generated data.** The warehouse is generated from a seed. It has the shapes of a real
   one, not its mess.
 
 ## Roadmap

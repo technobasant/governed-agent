@@ -12,7 +12,7 @@ here can be recomputed from the files in [`evals/runs`](evals/runs) with
 | Model | `qwen3:8b` under Ollama 0.23.2, Q4_K_M, digest `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41` |
 | Generation | temperature 0, seed 0, `num_ctx` 16384, thinking off; tools via Ollama's native tool calling; the finding via Ollama's JSON-schema `format` |
 | Agent limits | 8 model turns, 8 tool calls, 2 proposals, 300 s per question, 50 result rows shown to the model |
-| Data | the synthetic warehouse at seed `20261013` (9,000 orders, 19,697 order lines, 910 refunds, 1,500 customers, 96 products, 12 suppliers) |
+| Data | the generated warehouse, seed `20261013` (9,000 orders, 19,697 order lines, 910 refunds, 1,500 customers, 96 products, 12 suppliers) |
 | Software | Python 3.12.15, DuckDB 1.5.6, sqlglot 30.22.0, LangGraph 1.2.14, MCP SDK 2.3.0, evalproof 0.1.1 |
 | Golden set | 54 cases, dataset hash `4daa34476d5b316e` |
 | Execution | one question at a time; the full agent with the MCP server in process; no API, database or UI in the timed path |

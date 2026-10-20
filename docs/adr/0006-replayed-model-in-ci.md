@@ -5,7 +5,7 @@ Status: accepted · 2026-10
 ## Context
 
 The golden set should run on every change, but CI has no GPU and a hosted model makes the
-suite slow, costly and non-deterministic. A fake model tests the plumbing but says nothing
+suite slow, costly and non-deterministic. A mock model tests the plumbing but says nothing
 about how a real model behaves inside it.
 
 ## Decision

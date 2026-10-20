@@ -1,4 +1,4 @@
-"""Build the golden set: questions about the seeded warehouse, with answer keys computed
+"""Build the golden set: questions about the generated warehouse, with answer keys computed
 from it by SQL written here, by hand, not by a model.
 
     uv run python evals/build_golden.py            # writes evals/golden.jsonl

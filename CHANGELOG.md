@@ -14,7 +14,7 @@ First release.
 - LangGraph agent: plan → act ⇄ tools → draft → validate → policy → ground → route, with
   turn, tool-call, proposal and wall-clock budgets and an honest fallback that lists the
   queries tried.
-- MCP server over a seeded, synthetic warehouse for a fictional retailer: `list_tables`,
+- MCP server over a reproducible generated warehouse for an online retailer: `list_tables`,
   `describe_table`, `query_warehouse` behind a parser-based read-only SQL guard, and
   `propose_action`, which records and never executes.
 - Deterministic grounding check: every number traces to a query result, the question, or
