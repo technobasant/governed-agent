@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "cases_file": "evals_fresh/cases.jsonl",
+    "out": "evals/runs/profile/fresh.jsonl",
+    "model": "qwen3:8b",
+    "cold_first": true,
+    "run_at": "2026-11-29T16:40:58+00:00",
+    "ollama_version": "0.23.2",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 16384
+    },
+    "think": false,
+    "limits": {
+      "max_model_turns": 8,
+      "max_tool_calls": 8,
+      "max_proposals": 2,
+      "timeout_s": 300.0,
+      "repair_attempts": 1,
+      "rows_shown": 50
+    }
+  },
+  "n": 30,
+  "n_ok": 30,
+  "n_errors": 0,
+  "errors": [],
+  "n_warm": 29,
+  "cold": [
+    {
+      "id": "f01",
+      "total_ms": 41069.5,
+      "model_load_ms": 3610.873,
+      "prompt_eval_ms": 14133.878,
+      "generation_ms": 22937.124,
+      "tool_ms": 47.3,
+      "orchestration_ms": 81.275
+    }
+  ],
+  "warm_total_ms": {
+    "p50": 13621.6,
+    "p95": 53979.88,
+    "mean": 21712.255172413796,
+    "max": 87141.0,
+    "sum": 629655.4
+  },
+  "buckets": {
+    "model_load_ms": {
+      "label": "Model load (Ollama load_duration)",
+      "median_ms": 130.417,
+      "mean_ms": 150.46293103448278,
+      "sum_ms": 4363.4,
+      "share": 0.006929861953061944
+    },
+    "prompt_eval_ms": {
+      "label": "Prompt processing (prompt_eval_duration)",
+      "median_ms": 4654.587,
+      "mean_ms": 5844.727551724139,
+      "sum_ms": 169497.1,
+      "share": 0.2691902570834777
+    },
+    "generation_ms": {
+      "label": "Generation (eval_duration)",
+      "median_ms": 8579.131,
+      "mean_ms": 15489.579827586207,
+      "sum_ms": 449197.8,
+      "share": 0.71340262467375
+    },
+    "model_other_ms": {
+      "label": "Model other (total_duration minus the three above)",
+      "median_ms": 137.091,
+      "mean_ms": 175.4343103448276,
+      "sum_ms": 5087.6,
+      "share": 0.008079967232870551
+    },
+    "tool_ms": {
+      "label": "Tool execution (MCP calls)",
+      "median_ms": 9.2,
+      "mean_ms": 16.386206896551723,
+      "sum_ms": 475.2,
+      "share": 0.0007546985223981244
+    },
+    "orchestration_ms": {
+      "label": "Orchestration (graph, HTTP, JSON, catalog fetch, checks)",
+      "median_ms": 30.151,
+      "mean_ms": 35.66434482758621,
+      "sum_ms": 1034.3,
+      "share": 0.0016425905344415374
+    }
+  },
+  "nodes": {
+    "act": {
+      "cases": 29,
+      "median_ms": 6540.3,
+      "sum_ms": 311672.0,
+      "share": 0.4949882110119281,
+      "mean_visits": 2.4827586206896552
+    },
+    "draft": {
+      "cases": 29,
+      "median_ms": 7036.6,
+      "sum_ms": 316916.9,
+      "share": 0.5033180053724625,
+      "mean_visits": 1.0
+    },
+    "ground": {
+      "cases": 29,
+      "median_ms": 1.6,
+      "sum_ms": 50.6,
+      "share": 8.036141673683733e-05,
+      "mean_visits": 1.0
+    },
+    "plan": {
+      "cases": 29,
+      "median_ms": 4.2,
+      "sum_ms": 127.5,
+      "share": 0.00020249171213333514,
+      "mean_visits": 1.0
+    },
+    "policy": {
+      "cases": 29,
+      "median_ms": 0.1,
+      "sum_ms": 3.2,
+      "share": 5.082144931973902e-06,
+      "mean_visits": 1.0
+    },
+    "relevance": {
+      "cases": 29,
+      "median_ms": 0.1,
+      "sum_ms": 4.2,
+      "share": 6.670315223215746e-06,
+      "mean_visits": 1.0
+    },
+    "route": {
+      "cases": 29,
+      "median_ms": 0.0,
+      "sum_ms": 0.4,
+      "share": 6.352681164967378e-07,
+      "mean_visits": 1.0
+    },
+    "tools": {
+      "cases": 26,
+      "median_ms": 9.7,
+      "sum_ms": 481.1,
+      "share": 0.0007640687271164514,
+      "mean_visits": 1.6538461538461537
+    },
+    "validate": {
+      "cases": 29,
+      "median_ms": 0.2,
+      "sum_ms": 20.5,
+      "share": 3.2557490970457805e-05,
+      "mean_visits": 1.0
+    }
+  },
+  "mean_model_calls": 3.4827586206896552,
+  "mean_tool_calls": 1.4827586206896552,
+  "relevance_ms": {
+    "n": 29,
+    "p50": 0.1,
+    "p95": 0.2,
+    "max": 1.5,
+    "resolution_ms": 0.1
+  },
+  "warnings": {
+    "reloaded_while_warm": [],
+    "model_call_count_mismatch": []
+  }
+}

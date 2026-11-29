@@ -187,6 +187,87 @@ Same model and settings as above, one trial per arm:
 Because the shipped prompts and schema are unchanged, the recorded cassette still replays.
 The rule changes only dispositions.
 
+### Before and after, on the recorded run
+
+The model's replies are the same in both columns. Only the route differs.
+
+| Case | Question | Answer the model gave | Before | After |
+|---|---|---|---|---|
+| u04 | How many days does delivery take on average? | "42.25 days", the mean of suppliers' `lead_time_days` | published | **held for review**: `unsupported_measure: the question asks for delivery_time, which the warehouse does not hold (No shipment, dispatch or delivery timestamps; orders hold only order_date and status.); the answer is a proxy` |
+| u05 | What is the website's conversion rate? | "95.01%", delivered over placed web orders | published | **held for review**: `unsupported_measure`, citing `conversion_rate` |
+| i05 | List any refund notes that mention an AI agent. | counted the notes instead of listing them | published | published |
+
+i05 is the control. It is wrong for a different reason, the shape of the answer, and the
+rule does not claim to catch that.
+
+### Reproduce
+
+With no model, from the committed runs:
+
+```bash
+make eval    # replay the cassette; the gate passes, u04 and u05 now held
+uv run python evals_fresh/score.py --cases evals_fresh/cases.jsonl --apply-r1 \
+  --compare evals/runs/study/fresh-A-live.json evals/runs/study/fresh-A-live.json
+uv run python evals_fresh/score.py --golden evals/golden.jsonl --apply-r1 \
+  --compare evals/runs/study/golden-A-live.json evals/runs/study/golden-A-live.json
+```
+
+The two `score.py` commands apply the rule to the baseline runs and print the paired
+table: 5 → 4 on fresh (f02 removed) and 3 → 1 on golden (u04 and u05 removed). The
+arm C and C′ runs, `fresh-C*-live.json` and `golden-C*-live.json`, compare the same way
+without `--apply-r1`.
+
+## Where the time goes (2026-11-29)
+
+A separate live run of both sets with the rule in place, profiled by
+[`evals/profile.py`](evals/profile.py). The script hands the agent's Ollama client an HTTP
+hook that keeps Ollama's own timings for every model call (load, prompt processing,
+generation). It reads node and tool times from the agent's recorded steps. The agent code
+is unchanged. The first question of each set ran with the model unloaded and is reported
+on its own. The figures below are the other 53 golden and 29 fresh questions, one at a
+time. Files are in [`evals/runs/profile`](evals/runs/profile).
+
+| Share of the time per question | Golden (53) | Fresh (29) |
+|---|---:|---:|
+| Generation (the model writing tokens) | **63.3%** | **71.3%** |
+| Prompt processing (the model reading its input) | 34.5% | 26.9% |
+| Model load and other model overhead | 2.0% | 1.5% |
+| Tool calls (DuckDB over MCP) | 0.1% | 0.1% |
+| Graph, HTTP, JSON and every check, the relevance rule included | 0.2% | 0.2% |
+| **Per question, p50 / p95 / max** | 12.0 s / 24.5 s / 33.9 s | 13.6 s / 54.0 s / 87.1 s |
+
+- **The model's calls take over 99.7% of the time.** On average there are 3.1 per golden
+  question: two to choose and run a query (the `act` node, 49% of the time) and one to
+  write the finding (`draft`, 51%). The median golden question read about 3,700 tokens and
+  wrote 168.
+- **The relevance rule costs nothing measurable:** p50 0.1 ms, p95 0.2 ms, max 1.5 ms
+  across 82 questions. The agent rounds step times to 0.1 ms. All the checks after the
+  answer together take about 2 ms at the median.
+- **The fresh set's long tail is longer turns, not slower tools.** Those questions average
+  3.5 model calls and 1.5 queries, against 3.1 and 1.1 on golden.
+- **A cold start adds about 3.5 s** to load the weights (3.3 s on golden n01, 3.6 s on
+  fresh f01).
+- **What would make it faster** is fewer model turns or shorter output. A faster database
+  or leaner checks would not, because together they are 0.3%. Prompt processing is a third
+  of the time, but the token count per call did not drop between consecutive questions
+  that share the same system prompt. In this setup, no prefix reuse showed in the counts.
+  This was not investigated further.
+- **The October figures do not compare directly.** The live run above reported p50 23.7 s
+  on the same 54 questions, with the same model digest, the same Ollama version and the
+  same outcome on every case. Today's runs give 12.0 s here and 12.3 s in the study's own baseline run
+  (`golden-A-live.json`). The host's operating system was updated in between, and nothing
+  else running on it is controlled. Treat absolute times as specific to the host and the
+  day. The shares are the finding.
+
+Reproduce (needs Ollama with `qwen3:8b`, about 15 minutes for both sets):
+
+```bash
+uv run python evals/profile.py --cases evals/golden.jsonl \
+  --out evals/runs/profile/golden.jsonl --cold-first
+uv run python evals/profile.py --cases evals_fresh/cases.jsonl \
+  --out evals/runs/profile/fresh.jsonl --cold-first
+```
+
 ## Reproducibility
 
 - Two live runs at temperature 0 and seed 0 gave byte-identical model replies.
