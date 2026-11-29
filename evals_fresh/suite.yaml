@@ -1,0 +1,35 @@
+# The fresh, independent question set (cases.jsonl) against the same agent, same output
+# format and same system block as evals/suite.yaml.
+#
+# Target resolution: evalproof puts the suite's own directory on sys.path, so
+# `python:sut:answer` resolves to evals_fresh/sut.py, a one-screen shim that loads
+# evals/sut.py by file path and re-exports its `answer`. The model, cassette and warehouse
+# settings (GA_EVAL_MODEL, GA_EVAL_RECORD, GA_WAREHOUSE) therefore behave exactly as in the
+# golden suite. Note the default model is a cassette replay recorded for the golden set; it
+# will miss on these questions, so run this suite with GA_EVAL_MODEL pointing at a live model.
+#
+# Dataset: cases.jsonl is used as is. It has `id` and `input`, and its extra fields (`kind`,
+# `group`, `key_value`, `key_rows`) stay on the case, so the numeric scorer reads
+# `key_value` directly. It has no `tags`; groups are read from the dataset by
+# evals_fresh/score.py, not from the run.
+#
+# Scoring beyond these two scorers (lists, unanswerable, clarify, per-group metrics,
+# paired comparison) is done by evals_fresh/score.py on the run JSON.
+name: governed-agent-fresh
+dataset: cases.jsonl
+system:
+  target: python:sut:answer
+  label: qwen3:8b via governed-agent (fresh set)
+  timeout_s: 600
+scorers:
+  # Numeric (kind=value) questions only: the key value appears within half a percent.
+  # Undecided (value null) for list, unanswerable and clarify cases, which have no key_value.
+  # Looser than score.py, which reads only the answer and numbers lines.
+  - name: key_value
+    type: numeric_tolerance
+    params: {field: key_value, rel_tol: 0.005, pick: any}
+  # Every number in the finding traced to a query result or a declared calculation.
+  - name: grounded
+    type: regex
+    params: {pattern: '^ungrounded: none$', flags: im}
+cache_dir: ../.evalproof/cache

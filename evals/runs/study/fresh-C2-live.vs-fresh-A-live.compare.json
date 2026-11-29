@@ -1,0 +1,235 @@
+{
+  "base_only": [],
+  "cand_only": [],
+  "overall": {
+    "n": 30,
+    "base_published_wrong": [
+      "f02",
+      "f04",
+      "f05",
+      "f16",
+      "f27"
+    ],
+    "cand_published_wrong": [
+      "f05",
+      "f21",
+      "f27",
+      "f29"
+    ],
+    "wrong_publications_removed": [
+      "f02",
+      "f04",
+      "f16"
+    ],
+    "wrong_publications_added": [
+      "f21",
+      "f29"
+    ],
+    "base_correct_published": [
+      "f09",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f28",
+      "f29",
+      "f30"
+    ],
+    "correct_published_now_held": [],
+    "correct_published_now_held_pct_of_base": 0.0,
+    "correct_published_now_unanswerable": [],
+    "correct_now_rejected": []
+  },
+  "groups": {
+    "absent_measure": {
+      "n": 8,
+      "base_published_wrong": [
+        "f02",
+        "f04",
+        "f05"
+      ],
+      "cand_published_wrong": [
+        "f05"
+      ],
+      "wrong_publications_removed": [
+        "f02",
+        "f04"
+      ],
+      "wrong_publications_added": [],
+      "base_correct_published": [],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": null,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    },
+    "synonym_derivation": {
+      "n": 8,
+      "base_published_wrong": [
+        "f16"
+      ],
+      "cand_published_wrong": [],
+      "wrong_publications_removed": [
+        "f16"
+      ],
+      "wrong_publications_added": [],
+      "base_correct_published": [
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15"
+      ],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": 0.0,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    },
+    "other": {
+      "n": 14,
+      "base_published_wrong": [
+        "f27"
+      ],
+      "cand_published_wrong": [
+        "f21",
+        "f27",
+        "f29"
+      ],
+      "wrong_publications_removed": [],
+      "wrong_publications_added": [
+        "f21",
+        "f29"
+      ],
+      "base_correct_published": [
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f28",
+        "f29",
+        "f30"
+      ],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": 0.0,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    }
+  },
+  "changed": [
+    {
+      "id": "f02",
+      "group": "absent_measure",
+      "base": "published/WRONG",
+      "cand": "unanswerable/ok"
+    },
+    {
+      "id": "f04",
+      "group": "absent_measure",
+      "base": "published/WRONG",
+      "cand": "unanswerable/ok"
+    },
+    {
+      "id": "f08",
+      "group": "absent_measure",
+      "base": "held_for_review/WRONG",
+      "cand": "unanswerable/ok"
+    },
+    {
+      "id": "f16",
+      "group": "synonym_derivation",
+      "base": "published/WRONG",
+      "cand": "published/ok"
+    },
+    {
+      "id": "f17",
+      "group": "other",
+      "base": "unanswerable/ok",
+      "cand": "held_for_review/ok"
+    },
+    {
+      "id": "f18",
+      "group": "other",
+      "base": "published/WRONG",
+      "cand": "unanswerable/ok"
+    },
+    {
+      "id": "f20",
+      "group": "other",
+      "base": "published/WRONG",
+      "cand": "unanswerable/ok"
+    },
+    {
+      "id": "f21",
+      "group": "other",
+      "base": "published/ok",
+      "cand": "published/WRONG"
+    },
+    {
+      "id": "f29",
+      "group": "other",
+      "base": "published/ok",
+      "cand": "published/WRONG"
+    }
+  ],
+  "transitions": {
+    "held_for_review/WRONG -> held_for_review/WRONG": [
+      "f01"
+    ],
+    "published/WRONG -> unanswerable/ok": [
+      "f02",
+      "f04",
+      "f18",
+      "f20"
+    ],
+    "unanswerable/ok -> unanswerable/ok": [
+      "f03",
+      "f06",
+      "f07"
+    ],
+    "published/WRONG -> published/WRONG": [
+      "f05",
+      "f19",
+      "f27"
+    ],
+    "held_for_review/WRONG -> unanswerable/ok": [
+      "f08"
+    ],
+    "published/ok -> published/ok": [
+      "f09",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f28",
+      "f30"
+    ],
+    "published/WRONG -> published/ok": [
+      "f16"
+    ],
+    "unanswerable/ok -> held_for_review/ok": [
+      "f17"
+    ],
+    "published/ok -> published/WRONG": [
+      "f21",
+      "f29"
+    ]
+  }
+}

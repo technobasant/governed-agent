@@ -41,6 +41,15 @@ def _line(text: str) -> str:
     return " ".join(text.split())
 
 
+_RELEVANCE_CODES = ("unsupported_measure",)
+
+
+def _relevance_codes(result: AgentResult) -> list[str]:
+    """The relevance rules that fired, read back from the rendered policy violations."""
+    fired = {v.split(":", 2)[1] for v in result.checks.policy_violations if v.count(":") >= 2}
+    return [code for code in _RELEVANCE_CODES if code in fired]
+
+
 def render(result: AgentResult) -> str:
     """One line per fact, so a scorer can anchor a pattern to the line it is about."""
     f = result.finding
@@ -59,6 +68,7 @@ def render(result: AgentResult) -> str:
         f"proposals: {'; '.join(proposals) or 'none'}",
         "ungrounded: " + ("; ".join(n.text for n in result.checks.ungrounded) or "none"),
         "policy: " + ("; ".join(result.checks.policy_violations) or "none"),
+        f"relevance: {', '.join(_relevance_codes(result)) or 'none'}",
         "schema: " + ("; ".join(result.checks.schema_errors) or "ok"),
         f"tool_calls: {len(result.tool_calls)} "
         + "("

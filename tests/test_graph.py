@@ -87,8 +87,10 @@ async def test_a_grounded_answer_is_published(warehouse: Warehouse) -> None:
         "validate",
         "policy",
         "ground",
+        "relevance",
         "route",
     ]
+    assert result.checks.catalog_version == 1
     assert result.tool_calls[0].id == "q1"
     assert result.checks.numbers[0].tool_call_id == "q1"
     assert result.usage.model_calls == 3

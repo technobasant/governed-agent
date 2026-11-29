@@ -1,4 +1,6 @@
-"""The agent as an explicit graph: plan → act ⇄ tools → draft → validate → policy → ground → route.
+"""The agent as an explicit graph.
+
+    plan → act ⇄ tools → draft → validate → policy → ground → relevance → route
 
 Every edge is a decision this module makes, not the model. The model chooses which tools
 to call and what to write; the graph decides when it has had enough turns, whether what
@@ -11,6 +13,7 @@ it wrote is a `Finding` at all, and whether that finding may become state.
     validate  parse it; one repair attempt, then reject
     policy    deterministic rules: personal data, claimed side effects, partial results
     ground    every number must trace to a query result or a declared calculation
+    relevance does the finding answer the question asked, by the governed metric catalog
     route     publish, hold for review, report unanswerable, or reject
 """
 
@@ -30,9 +33,11 @@ from typing import Annotated, Any, Protocol, TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
+from ga_agent.catalog import CATALOG
 from ga_agent.grounding import check_finding
 from ga_agent.llm import ChatModel, Message, ModelReply, ToolCall, ToolSpec
 from ga_agent.policy import Violation, check_policy, route
+from ga_agent.relevance import check_relevance
 from ga_agent.tools import ToolBox
 from ga_core.models import (
     AgentResult,
@@ -362,6 +367,23 @@ class Agent:
             },
         }
 
+    async def _relevance(self, state: AgentState) -> dict[str, Any]:
+        finding = state["finding"]
+        assert finding is not None
+        found = check_relevance(finding, state["question"])
+        checks = state["checks"]
+        checks = checks.model_copy(
+            update={
+                "policy_violations": [*checks.policy_violations, *(v.render() for v in found)],
+                "catalog_version": CATALOG.version,
+            }
+        )
+        return {
+            "violations": [*state.get("violations", []), *found],
+            "checks": checks,
+            "_detail": {"relevance": [v.code for v in found]},
+        }
+
     async def _route(self, state: AgentState) -> dict[str, Any]:
         finding = state.get("finding")
         checks = state.get("checks") or Checks()
@@ -434,6 +456,7 @@ class Agent:
             ("validate", self._validate),
             ("policy", self._policy),
             ("ground", self._ground),
+            ("relevance", self._relevance),
             ("route", self._route),
         ):
             g.add_node(name, self._timed(name, fn))
@@ -444,7 +467,8 @@ class Agent:
         g.add_conditional_edges("draft", self._after_draft, ["validate", "route"])
         g.add_conditional_edges("validate", self._after_validate, ["policy", "draft", "route"])
         g.add_edge("policy", "ground")
-        g.add_edge("ground", "route")
+        g.add_edge("ground", "relevance")
+        g.add_edge("relevance", "route")
         g.add_edge("route", END)
         return g.compile()
 

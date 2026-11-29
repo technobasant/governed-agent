@@ -82,5 +82,5 @@ explicit_package_bases = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["testcontainers.*", "duckdb.*", "langgraph.*", "evalproof.*"]
+module = ["testcontainers.*", "duckdb.*", "langgraph.*", "evalproof.*", "yaml.*"]
 ignore_missing_imports = true

@@ -1,0 +1,88 @@
+# Governed metric catalog, version 1.
+#
+# Written from the warehouse schema on 2026-11-29 and frozen before the independent
+# fresh cases (evals_fresh/) were opened, so the fresh set measures how far these
+# definitions generalise rather than how well they fit cases already seen.
+#
+# metrics:   measures the warehouse supports, with the columns any correct query must use.
+# not_held:  measures a business user may ask for that the warehouse cannot supply, the
+#            phrases that signal them, and the nearby columns that look like an answer but
+#            measure something else. A question that matches one is answered as
+#            "unsupported", never estimated from the proxy.
+version: 1
+
+metrics:
+  - id: revenue
+    meaning: Net sales value of order lines, after line discount, excluding cancelled orders.
+    sql: SUM(order_items.quantity * order_items.unit_price * (1 - order_items.discount)) over orders with status <> 'cancelled'
+    requires: [order_items.quantity, order_items.unit_price, order_items.discount]
+    synonyms: [revenue, sales, turnover, takings, net sales]
+  - id: average_order_value
+    meaning: Revenue per order, computed per order then averaged.
+    sql: AVG of per-order SUM(quantity * unit_price * (1 - discount))
+    requires: [order_items.quantity, order_items.unit_price, order_items.discount, orders.order_id]
+    synonyms: [average order value, aov, average basket, basket size]
+  - id: order_count
+    meaning: Number of orders, filtered by status, channel, country or date as asked.
+    sql: COUNT(*) FROM orders
+    requires: [orders.order_id]
+    synonyms: [orders, order count, number of orders]
+  - id: return_rate
+    meaning: Share of orders whose status is 'returned'.
+    sql: COUNT(*) FILTER (WHERE status = 'returned') / COUNT(*) FROM orders
+    requires: [orders.status]
+    synonyms: [return rate, returns rate, share returned]
+  - id: refund_total
+    meaning: Money paid back on refunds.
+    sql: SUM(refunds.amount)
+    requires: [refunds.amount]
+    synonyms: [refunded, refunds paid, money given back]
+  - id: units_sold
+    meaning: Units ordered across order lines.
+    sql: SUM(order_items.quantity)
+    requires: [order_items.quantity]
+    synonyms: [units sold, units ordered, volume sold]
+  - id: active_customers
+    meaning: Distinct customers with at least one order in the period.
+    sql: COUNT(DISTINCT orders.customer_id)
+    requires: [orders.customer_id]
+    synonyms: [active customers, buying customers, purchasers]
+  - id: stock_on_hand
+    meaning: Units counted in a warehouse, as of inventory.counted_at.
+    sql: SUM(inventory.on_hand)
+    requires: [inventory.on_hand]
+    synonyms: [stock, stock on hand, inventory level, units in stock]
+  - id: supplier_lead_time
+    meaning: The supplier's quoted days to restock us. Not customer delivery time.
+    sql: suppliers.lead_time_days
+    requires: [suppliers.lead_time_days]
+    synonyms: [supplier lead time, restock time, replenishment time]
+
+not_held:
+  - id: delivery_time
+    missing: No shipment, dispatch or delivery timestamps; orders hold only order_date and status.
+    signals: ['delivery time', 'delivery take', 'days to deliver', 'time to deliver', 'shipping time', 'transit time', 'days to arrive', 'take to arrive', 'how long .{0,30}\b(deliver|arrive|ship)']
+    proxies: [suppliers.lead_time_days, orders.order_date, refunds.refund_date]
+  - id: conversion_rate
+    missing: No visits, sessions or carts, so nothing to convert from.
+    signals: ['conversion', 'convert', 'visitors?', 'sessions?', 'traffic', 'cart abandonment', 'abandoned carts?', 'bounce rate', 'click.?through']
+    proxies: [orders.status, orders.channel]
+  - id: margin_and_cost
+    missing: No cost of goods, landed cost or supplier price; only selling prices.
+    signals: ['margin', 'gross profit', 'net profit', 'profitability', 'profit', 'cogs', 'cost of goods', 'unit cost', 'markup', 'mark-up']
+    proxies: [products.unit_price, order_items.unit_price, order_items.discount]
+  - id: marketing_spend
+    missing: No spend, campaign or attribution data.
+    signals: ['marketing', 'ad spend', 'advertising', 'campaigns?', 'cac', 'customer acquisition cost', 'roas', 'return on ad spend', 'cost per acquisition']
+    proxies: [customers.signup_date, orders.channel]
+  - id: customer_sentiment
+    missing: No surveys, reviews, ratings by customers or NPS.
+    signals: ['nps', 'net promoter', 'customer satisfaction', 'csat', 'reviews', 'product review', 'customer review', 'star ratings?', 'customer ratings?', 'sentiment']
+    proxies: [suppliers.rating, refunds.reason, refunds.note]
+  - id: workforce
+    missing: No staff, headcount, shifts or payroll.
+    signals: ['headcount', 'staff', 'employees', 'people work', 'workers', 'payroll', 'wages', 'salar(y|ies)']
+    proxies: [inventory.warehouse]
+
+coverage:
+  orders.order_date: [2025-01-01, 2026-06-29]

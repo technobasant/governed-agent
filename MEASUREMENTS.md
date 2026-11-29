@@ -145,6 +145,48 @@ so the lower published-and-wrong count there was luck rather than protection.
 Latency differed between the runs with identical outputs: p50 19.7 s and p95 42.8 s in the
 first, 23.7 s and 46.1 s in the second. Treat run-to-run variance of that order as noise.
 
+## Relevance check (2026-11-29)
+
+Grounding proves every number came from a query. It cannot tell whether the query measured
+what was asked: u04 averaged supplier lead times for "how long does delivery take", and u05
+divided order statuses for "conversion rate". Both published. The study tested ways to catch
+such proxy answers. Design, arms and per-case causes are in
+[docs/relevance-check-design.md](docs/relevance-check-design.md).
+
+- A versioned catalog lists the measures the warehouse holds and the ones it does not
+  ([metrics.v1.yaml](agent/ga_agent/catalog/metrics.v1.yaml)). Each measure it does not hold
+  comes with the phrases that signal it and the columns that would serve as a proxy.
+- The catalog was frozen before a second, independent set of 30 cases was written by an
+  agent that saw only the warehouse. That fresh set is the primary measure. The golden set
+  shaped the catalog, so its figures are contaminated.
+
+Same model and settings as above, one trial per arm:
+
+| Arm | Wrong and published, fresh (30) | Wrong and published, golden (54) | Correct answers held | Correct answers rejected |
+|---|---|---|---|---|
+| Baseline | 5 | 3 | – | – |
+| **Rule only:** an answered question that matches a not-held measure goes to review | **4** (1 removed, 0 added) | **1** (2 removed, 0 added) | 0 | 0 |
+| Catalog in the prompt, plus the rule | 4 (3 removed, 2 added) | 4 (3 removed, 4 added) | 0 | 0 |
+| Catalog in the prompt, a self-declared `basis` field and two more rules | 4 | 4 | 3 of 16 | 0 |
+
+- **The rule was adopted.** It reads only the question and the finding's status, so it
+  cannot change what the model writes.
+  - Its weakness is coverage: the frozen phrases matched 2 of the 8 fresh questions about
+    measures the warehouse does not hold, with no false matches on the other 22.
+  - Widening the phrases needs a new catalog version and a new independent set.
+- **The catalog in the prompt was not adopted.**
+  - It turned away more unanswerable questions.
+  - But it published wrong answers to plain counts that baseline got right: a `status`
+    filter nobody asked for (n14, n21), a catalog definition substituted for the question's
+    (n03), and a quarter off by one (n09). Every one of them is grounded, so no check
+    catches it.
+  - It added about 540 tokens to every model call (+26% input tokens per golden case).
+- **The `basis` field was not adopted.** With it in the schema, the model stopped returning
+  `numbers` on every answered case, which left grounding with nothing to check.
+
+Because the shipped prompts and schema are unchanged, the recorded cassette still replays.
+The rule changes only dispositions.
+
 ## Reproducibility
 
 - Two live runs at temperature 0 and seed 0 gave byte-identical model replies.

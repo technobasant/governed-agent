@@ -691,6 +691,8 @@ dependencies = [
     { name = "langgraph" },
     { name = "mcp" },
     { name = "opentelemetry-instrumentation-httpx" },
+    { name = "pyyaml" },
+    { name = "sqlglot" },
 ]
 
 [package.metadata]
@@ -701,6 +703,8 @@ requires-dist = [
     { name = "langgraph", specifier = ">=0.6" },
     { name = "mcp", specifier = ">=1.20" },
     { name = "opentelemetry-instrumentation-httpx", specifier = ">=0.50b0" },
+    { name = "pyyaml", specifier = ">=6" },
+    { name = "sqlglot", specifier = ">=26" },
 ]
 
 [[package]]

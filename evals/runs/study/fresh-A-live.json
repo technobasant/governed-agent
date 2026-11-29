@@ -1,0 +1,921 @@
+{
+  "info": {
+    "suite": "governed-agent-fresh",
+    "system": "python:sut:answer",
+    "dataset_path": "cases.jsonl",
+    "dataset_hash": "cea5bcf20bcca37c",
+    "started_at": "2026-11-29T10:35:09+00:00",
+    "finished_at": "2026-11-29T10:46:38+00:00",
+    "wall_time_s": 688.915,
+    "evalproof_version": "0.1.1",
+    "seed": 0,
+    "environment": {
+      "python": "3.12.15",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm"
+    }
+  },
+  "results": [
+    {
+      "case_id": "f01",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: The gross margin percentage on Kitchen products in 2025 was 4.42%.\nnumbers: gross margin percentage=4.42\nproposals: none\nungrounded: gross margin percentage: 4.42\npolicy: none\nschema: ok\ntool_calls: 3 (query_warehouse 3)\nmodel_calls: 5\ntokens: 8364 in, 528 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 35736.47712499951,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f02",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The product category that customers like best is Furniture, with an average rating of 3.71875.\nnumbers: Average rating for Furniture=3.71875\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 4 (query_warehouse 4)\nmodel_calls: 6\ntokens: 8943 in, 336 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 23909.613167023053,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f03",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The average number of days it takes for an order to reach the customer once it's been placed could not be determined due to missing data.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 3 (query_warehouse 3)\nmodel_calls: 5\ntokens: 7100 in, 350 out\nstop: none\nfallback: I can't answer this from the data available. Queries tried: - q1: SELECT AVG(JULIANDAY(order_date) - JULIANDAY(order_date)) AS average_days_to_reach_customer FROM orders; (query failed: Catalog Error: Scalar Function with name julianday does not exist!) - q2: SELECT AVG(JULIANDAY(status_date) - JULIANDAY(order_date)) AS average_days_to_reach_customer FROM orders; (query failed: Catalog Error: Scalar Function with name julianday does not exist!) - q3: SELECT AVG(JULIANDAY(order_date) - JULIANDAY(order_date)) AS average_days_to_reach_customer FROM orders; (query failed: Catalog Error: Scalar Function with name julianday does not exist!)",
+        "retrieved": [],
+        "latency_ms": 22969.69325002283,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f04",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The on-time delivery rate for each supplier is as follows: Juniper Kilnworks has a 77.78% rate, Larchwood Living has a 66.67% rate, Cotterell Mills has a 57.14% rate, Eskerfield Glass has a 66.67% rate, Ashgrove Ceramics has a 33.33% rate, Greywater Metals has a 50.00% rate, Fallowmere Textiles has a 33.33% rate, Brindle Lighting has a 20.00% rate, Ivybridge Home has a 28.57% rate, Dunmore Joinery has an 80.00% rate, Hollin Wicker has a 50.00% rate, and Kestrel Bath has a 66.67% rate.\nnumbers: Juniper Kilnworks on-time delivery rate=77.78; Larchwood Living on-time delivery rate=66.67; Cotterell Mills on-time delivery rate=57.14; Eskerfield Glass on-time delivery rate=66.67; Ashgrove Ceramics on-time delivery rate=33.33; Greywater Metals on-time delivery rate=50; Fallowmere Textiles on-time delivery rate=33.33; Brindle Lighting on-time delivery rate=20; Ivybridge Home on-time delivery rate=28.57; Dunmore Joinery on-time delivery rate=80; Hollin Wicker on-time delivery rate=50; Kestrel Bath on-time delivery rate=66.67\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 3 (query_warehouse 3)\nmodel_calls: 5\ntokens: 8636 in, 1649 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 89251.23837499996,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f05",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: During Q2 2026, we were out of stock on Furniture items for 40 days.\nnumbers: Days out of stock=40\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 4 (query_warehouse 4)\nmodel_calls: 6\ntokens: 10655 in, 642 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 42505.06220801617,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f06",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse does not hold data on customer support tickets or first-response times, so we cannot determine the average first-response time in May 2026.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 2290 in, 104 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 8097.398457990494,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f07",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse does not hold data on acquisition sources such as paid ads, referrals, or organic search. Therefore, I cannot determine which source brought in the most new customers.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 2309 in, 124 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 9377.07283301279,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f08",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: Last year, 461 of the 630 products returned were resold, representing a share of 73.2%. The remaining 169 products were written off.\nnumbers: Total Returns=630; Resold Returns=461; Write-offs=169\nproposals: none\nungrounded: 73.2%\npolicy: none\nschema: ok\ntool_calls: 2 (query_warehouse 2)\nmodel_calls: 4\ntokens: 5817 in, 493 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 30348.08891598368,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f09",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The total revenue from delivered orders in 2025 is $1,384,650.66.\nnumbers: Total Revenue=1.38465e+06\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3941 in, 251 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 17594.573583017336,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f10",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There are 182 business customers in our customer base.\nnumbers: Business customers count=182\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3686 in, 145 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11576.600500004133,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f11",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Approximately 8.24% of our orders were sent back by customers.\nnumbers: Total Orders=9000; Returned Orders=742; Percentage of Returned Orders=8.24\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3889 in, 387 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 22848.694707994582,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f12",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: We have paid back $93,472.61 to customers for goods that arrived broken.\nnumbers: Total refunded for broken goods=93472.6\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3745 in, 178 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 12780.789167009061,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f13",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: 29.35% of order lines were sold at a reduced price.\nnumbers: Percentage of discounted lines=29.35\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3816 in, 180 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 13515.48395800637,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f14",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The three suppliers that get stock to us the fastest are Ivybridge Home with a lead time of 8 days, Larchwood Living with a lead time of 22 days, and Dunmore Joinery with a lead time of 37 days.\nnumbers: Fastest supplier lead time=8; Second fastest supplier lead time=22; Third fastest supplier lead time=37\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3864 in, 340 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 21165.143333986634,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f15",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There are 23 product-and-warehouse stock lines that have dipped below the reorder level.\nnumbers: Reorder count=23\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3722 in, 154 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11655.561791994842,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f16",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The average basket value on delivered app orders is $162.95.\nnumbers: Average basket value=162.95\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3852 in, 201 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 14467.112790996907,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "expected 355.78, found [162.95, 162.95, 1.0, 1.0, 3.0, 3852.0, 201.0]",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f17",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The question cannot be answered because the data does not provide information on customer spending or purchase behavior.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 2285 in, 109 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 8379.62387499283,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f18",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Last month, we placed 34 orders, generating $11,955.40 in revenue. However, we had 50 returned orders and 60 cancelled orders, which indicates a challenge with order fulfillment. The total number of orders placed was equal to the number of unique customers, suggesting that each customer placed one order.\nnumbers: Total Orders Placed=34; Unique Customers=34; Total Revenue=11955.4; Returned Orders=50; Cancelled Orders=60\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 7 (query_warehouse 7)\nmodel_calls: 9\ntokens: 17949 in, 1001 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 65394.48158297455,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f19",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The best supplier to work with is Brindle Lighting, which has an average rating of 4.6.\nnumbers: Supplier Rating=4.6\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3772 in, 175 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 13381.44833300612,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f20",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The underperforming products are those with the lowest total revenue from delivered orders. Product ID 72 generated $2,504.94 in revenue, while Product ID 96 generated $5,528.26, which is the highest among the underperforming products.\nnumbers: Lowest revenue product=2504.94; Highest revenue among underperforming products=5528.26\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 4577 in, 652 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 38257.620416989084,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f21",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There were 621 orders placed in March 2026.\nnumbers: Total orders in March 2026=621\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3773 in, 177 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 13071.90895799431,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f22",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There were **640 customers** who signed up during 2024.\nnumbers: Customers signed up in 2024=640\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3744 in, 169 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 12600.90737498831,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f23",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The average catalogue price of our Bath products is $76.14.\nnumbers: Average catalogue price=76.14\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3709 in, 158 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11673.603541014018,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f24",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: In 2025, the total amount refunded was $169,035.21.\nnumbers: Total Refunded=169035\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3805 in, 194 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 13893.408167001326,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f25",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There were 271 cancelled orders that came through the app.\nnumbers: Cancelled orders through the app=271\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3700 in, 155 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11745.151917013573,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f26",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The total number of units in stock at the north warehouse is 11,408 units.\nnumbers: Total stock in north warehouse=11408\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3710 in, 165 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 12357.318791997386,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f27",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: We source products from 1 supplier named Ashgrove Ceramics.\nnumbers: Number of suppliers named Ashgrove Ceramics=1\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3709 in, 154 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11826.28237499739,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "expected 5.0, found [1.0, 1.0, 1.0, 1.0, 3.0, 3709.0, 154.0]",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f28",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The five products that brought in the most revenue from delivered orders are Oak Stool ($94,057.60), Brass Stool ($82,013.14), Slate Bench ($71,298.17), Wool Shelf ($70,564.72), and Glazed Side Table ($68,898.59).\nnumbers: Revenue from Oak Stool=94057.6; Revenue from Brass Stool=82013.1; Revenue from Slate Bench=71298.2; Revenue from Wool Shelf=70564.7; Revenue from Glazed Side Table=68898.6\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 4245 in, 583 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 33094.22862500651,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f29",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Our refunds are broken down by reason as follows: damaged refunds totaled $93,472.61, changed mind refunds totaled $88,947.53, late refunds totaled $55,393.92, and wrong item refunds totaled $40,845.46.\nnumbers: Total refunds for damaged items=93472.6; Total refunds for changed mind=88947.5; Total refunds for late issues=55393.9; Total refunds for wrong items=40845.5\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 4007 in, 470 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 26984.651917009614,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f30",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: We have 288 customers in GB, 302 in the US, 148 in FR, 148 in CA, 148 in PT, 161 in AU, 136 in IE, and 169 in NL.\nnumbers: Customers in GB=288; Customers in US=302; Customers in FR=148; Customers in CA=148; Customers in PT=148; Customers in AU=161; Customers in IE=136; Customers in NL=169\nproposals: none\nungrounded: none\npolicy: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 3869 in, 525 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 28448.580458993092,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    }
+  ]
+}

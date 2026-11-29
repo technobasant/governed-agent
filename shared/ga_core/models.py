@@ -91,6 +91,8 @@ class Checks(BaseModel):
     schema_errors: list[str] = Field(default_factory=list)
     policy_violations: list[str] = Field(default_factory=list)
     numbers: list[NumberCheck] = Field(default_factory=list)
+    catalog_version: int | None = None
+    """Version of the metric catalog the relevance rules ran against."""
 
     @property
     def ungrounded(self) -> list[NumberCheck]:

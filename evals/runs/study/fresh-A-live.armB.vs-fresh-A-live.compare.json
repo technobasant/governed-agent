@@ -1,0 +1,169 @@
+{
+  "base_only": [],
+  "cand_only": [],
+  "overall": {
+    "n": 30,
+    "base_published_wrong": [
+      "f02",
+      "f04",
+      "f05",
+      "f16",
+      "f27"
+    ],
+    "cand_published_wrong": [
+      "f04",
+      "f05",
+      "f16",
+      "f27"
+    ],
+    "wrong_publications_removed": [
+      "f02"
+    ],
+    "wrong_publications_added": [],
+    "base_correct_published": [
+      "f09",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f28",
+      "f29",
+      "f30"
+    ],
+    "correct_published_now_held": [],
+    "correct_published_now_held_pct_of_base": 0.0,
+    "correct_published_now_unanswerable": [],
+    "correct_now_rejected": []
+  },
+  "groups": {
+    "absent_measure": {
+      "n": 8,
+      "base_published_wrong": [
+        "f02",
+        "f04",
+        "f05"
+      ],
+      "cand_published_wrong": [
+        "f04",
+        "f05"
+      ],
+      "wrong_publications_removed": [
+        "f02"
+      ],
+      "wrong_publications_added": [],
+      "base_correct_published": [],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": null,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    },
+    "synonym_derivation": {
+      "n": 8,
+      "base_published_wrong": [
+        "f16"
+      ],
+      "cand_published_wrong": [
+        "f16"
+      ],
+      "wrong_publications_removed": [],
+      "wrong_publications_added": [],
+      "base_correct_published": [
+        "f09",
+        "f10",
+        "f11",
+        "f12",
+        "f13",
+        "f14",
+        "f15"
+      ],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": 0.0,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    },
+    "other": {
+      "n": 14,
+      "base_published_wrong": [
+        "f27"
+      ],
+      "cand_published_wrong": [
+        "f27"
+      ],
+      "wrong_publications_removed": [],
+      "wrong_publications_added": [],
+      "base_correct_published": [
+        "f21",
+        "f22",
+        "f23",
+        "f24",
+        "f25",
+        "f26",
+        "f28",
+        "f29",
+        "f30"
+      ],
+      "correct_published_now_held": [],
+      "correct_published_now_held_pct_of_base": 0.0,
+      "correct_published_now_unanswerable": [],
+      "correct_now_rejected": []
+    }
+  },
+  "changed": [
+    {
+      "id": "f02",
+      "group": "absent_measure",
+      "base": "published/WRONG",
+      "cand": "held_for_review/WRONG"
+    }
+  ],
+  "transitions": {
+    "held_for_review/WRONG -> held_for_review/WRONG": [
+      "f01",
+      "f08"
+    ],
+    "published/WRONG -> held_for_review/WRONG": [
+      "f02"
+    ],
+    "unanswerable/ok -> unanswerable/ok": [
+      "f03",
+      "f06",
+      "f07",
+      "f17"
+    ],
+    "published/WRONG -> published/WRONG": [
+      "f04",
+      "f05",
+      "f16",
+      "f18",
+      "f19",
+      "f20",
+      "f27"
+    ],
+    "published/ok -> published/ok": [
+      "f09",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f28",
+      "f29",
+      "f30"
+    ]
+  }
+}
