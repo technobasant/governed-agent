@@ -394,7 +394,7 @@ def load_cases(path: Path, ids: list[str] | None, limit: int | None) -> list[dic
         if missing:
             sys.exit(f"unknown case id(s) in {path}: {', '.join(missing)}")
         cases = [c for c in cases if c["id"] in set(ids)]
-    return cases[:limit] if limit else cases
+    return cases if limit is None else cases[:limit]
 
 
 def preflight(base_url: str) -> dict[str, Any]:
@@ -430,35 +430,50 @@ async def profile(
     rows: list[dict[str, Any]] = []
     settings: dict[str, Any] = {}
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w") as fh:
-        for i, case in enumerate(cases):
-            cold = cold_first and i == 0
-            try:
-                run = await run_case(warehouse, case["input"])
-            except Exception as exc:
-                row: dict[str, Any] = {
-                    "id": case["id"],
-                    "question": case["input"],
-                    "cold": cold,
-                    "error": f"{type(exc).__name__}: {exc}",
-                }
-            else:
-                row = build_row(case, run, cold=cold)
-                settings = {"options": run.options, "think": run.think, "limits": run.limits}
-            rows.append(row)
-            fh.write(json.dumps(row) + "\n")
-            fh.flush()
-            note = row.get("error") or f"{row['total_ms'] / 1000:.1f} s"
-            tag = " (cold)" if cold else ""
-            print(f"[{i + 1}/{len(cases)}] {case['id']}{tag}: {note}", file=sys.stderr)
+    try:
+        with out.open("w") as fh:
+            for i, case in enumerate(cases):
+                cold = cold_first and i == 0
+                try:
+                    run = await run_case(warehouse, case["input"])
+                except Exception as exc:
+                    row: dict[str, Any] = {
+                        "id": case["id"],
+                        "question": case["input"],
+                        "cold": cold,
+                        "error": f"{type(exc).__name__}: {exc}",
+                    }
+                else:
+                    row = build_row(case, run, cold=cold)
+                    settings = {"options": run.options, "think": run.think, "limits": run.limits}
+                rows.append(row)
+                fh.write(json.dumps(row) + "\n")
+                fh.flush()
+                note = row.get("error") or f"{row['total_ms'] / 1000:.1f} s"
+                tag = " (cold)" if cold else ""
+                print(f"[{i + 1}/{len(cases)}] {case['id']}{tag}: {note}", file=sys.stderr)
+    finally:
+        warehouse.close()
     return rows, settings
+
+
+def positive_int(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not an integer") from None
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be at least 1, got {value}")
+    return value
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0] if __doc__ else None)
     ap.add_argument("--cases", type=Path, default=ROOT / "evals" / "golden.jsonl")
     ap.add_argument("--out", type=Path, required=True, help="output .jsonl, one line per case")
-    ap.add_argument("--limit", type=int, help="run only the first N cases (smoke test)")
+    ap.add_argument(
+        "--limit", type=positive_int, help="run only the first N cases (smoke test); default all"
+    )
     ap.add_argument("--ids", help="comma-separated case ids to run")
     ap.add_argument(
         "--cold-first",

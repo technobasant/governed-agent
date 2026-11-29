@@ -71,7 +71,7 @@ flowchart LR
   subgraph agent[LangGraph agent]
     direction LR
     plan --> act --> tools --> act
-    act --> draft --> validate --> policy --> ground --> route
+    act --> draft --> validate --> policy --> ground --> relevance --> route
     validate -. one repair .-> draft
   end
   tools -->|MCP, streamable HTTP| mcp[MCP server]

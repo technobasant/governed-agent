@@ -11,3 +11,6 @@ htmlcov/
 data/
 .env
 .DS_Store
+
+# study logs carry local absolute paths; never commit them
+evals/runs/**/*.log

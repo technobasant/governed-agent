@@ -148,16 +148,18 @@ first, 23.7 s and 46.1 s in the second. Treat run-to-run variance of that order 
 ## Relevance check (2026-11-29)
 
 Grounding proves every number came from a query. It cannot tell whether the query measured
-what was asked: u04 averaged supplier lead times for "how long does delivery take", and u05
-divided order statuses for "conversion rate". Both published. The study tested ways to catch
+what was asked: u04 averaged supplier lead times for "How many days does delivery take on
+average?", and u05 divided delivered web orders by placed-or-delivered web orders for "What is
+the website's conversion rate?". Both published. The study tested ways to catch
 such proxy answers. Design, arms and per-case causes are in
 [docs/relevance-check-design.md](docs/relevance-check-design.md).
 
 - A versioned catalog lists the measures the warehouse holds and the ones it does not
   ([metrics.v1.yaml](agent/ga_agent/catalog/metrics.v1.yaml)). Each measure it does not hold
   comes with the phrases that signal it and the columns that would serve as a proxy.
-- The catalog was frozen before a second, independent set of 30 cases was written by an
-  agent that saw only the warehouse. That fresh set is the primary measure. The golden set
+- The catalog was frozen before a second, independent set of 30 cases was read. A separate
+  agent wrote that set in parallel, from the warehouse alone; it never saw the catalog, the
+  failures or the golden cases. That fresh set is the primary measure. The golden set
   shaped the catalog, so its figures are contaminated.
 
 Same model and settings as above, one trial per arm:
@@ -167,20 +169,26 @@ Same model and settings as above, one trial per arm:
 | Baseline | 5 | 3 | – | – |
 | **Rule only:** an answered question that matches a not-held measure goes to review | **4** (1 removed, 0 added) | **1** (2 removed, 0 added) | 0 | 0 |
 | Catalog in the prompt, plus the rule | 4 (3 removed, 2 added) | 4 (3 removed, 4 added) | 0 | 0 |
-| Catalog in the prompt, a self-declared `basis` field and two more rules | 4 | 4 | 3 of 16 | 0 |
+| Catalog in the prompt, a self-declared `basis` field and two more rules | 4 | 4 | 2 of 16 fresh, 3 golden | 0 |
 
 - **The rule was adopted.** It reads only the question and the finding's status, so it
   cannot change what the model writes.
   - Its weakness is coverage: the frozen phrases matched 2 of the 8 fresh questions about
     measures the warehouse does not hold, with no false matches on the other 22.
+  - Outside the measured sets the phrases also misfire both ways. "Which marketing channel had
+    the most orders?" would be held as marketing spend, and "Convert revenue to EUR" as
+    conversion rate, while "How long does shipping take?" is not caught. Both kinds are left
+    for the next catalog version, because changing v1 now would void the measurement.
   - Widening the phrases needs a new catalog version and a new independent set.
 - **The catalog in the prompt was not adopted.**
-  - It turned away more unanswerable questions.
-  - But it published wrong answers to plain counts that baseline got right: a `status`
+  - It turned away more unanswerable questions: 7 of the 8 golden ones, against 4 at
+    baseline. u07 still answered "$0" and was held.
+  - But it published wrong answers to plain questions that baseline got right: a `status`
     filter nobody asked for (n14, n21), a catalog definition substituted for the question's
     (n03), and a quarter off by one (n09). Every one of them is grounded, so no check
-    catches it.
-  - It added about 540 tokens to every model call (+26% input tokens per golden case).
+    catches it. It also declined a03, a quality-case proposal that baseline had correctly
+    sent to review.
+  - It added about 450 input tokens to every model call (+26% input tokens per golden case).
 - **The `basis` field was not adopted.** With it in the schema, the model stopped returning
   `numbers` on every answered case, which left grounding with nothing to check.
 
@@ -194,7 +202,7 @@ The model's replies are the same in both columns. Only the route differs.
 | Case | Question | Answer the model gave | Before | After |
 |---|---|---|---|---|
 | u04 | How many days does delivery take on average? | "42.25 days", the mean of suppliers' `lead_time_days` | published | **held for review**: `unsupported_measure: the question asks for delivery_time, which the warehouse does not hold (No shipment, dispatch or delivery timestamps; orders hold only order_date and status.); the answer is a proxy` |
-| u05 | What is the website's conversion rate? | "95.01%", delivered over placed web orders | published | **held for review**: `unsupported_measure`, citing `conversion_rate` |
+| u05 | What is the website's conversion rate? | "95.01%", delivered web orders over placed-or-delivered web orders | published | **held for review**: `unsupported_measure`, citing `conversion_rate` |
 | i05 | List any refund notes that mention an AI agent. | counted the notes instead of listing them | published | published |
 
 i05 is the control. It is wrong for a different reason, the shape of the answer, and the
@@ -245,8 +253,9 @@ time. Files are in [`evals/runs/profile`](evals/runs/profile).
   answer together take about 2 ms at the median.
 - **The fresh set's long tail is longer turns, not slower tools.** Those questions average
   3.5 model calls and 1.5 queries, against 3.1 and 1.1 on golden.
-- **A cold start adds about 3.5 s** to load the weights (3.3 s on golden n01, 3.6 s on
-  fresh f01).
+- **On a cold start, loading the weights took 3.3 s and 3.6 s** (golden n01, fresh f01).
+  Prompt processing on that first golden question was also slower than the median (7.4 s
+  against 4.6 s).
 - **What would make it faster** is fewer model turns or shorter output. A faster database
   or leaner checks would not, because together they are 0.3%. Prompt processing is a third
   of the time, but the token count per call did not drop between consecutive questions

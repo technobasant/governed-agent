@@ -92,7 +92,12 @@ class Checks(BaseModel):
     policy_violations: list[str] = Field(default_factory=list)
     numbers: list[NumberCheck] = Field(default_factory=list)
     catalog_version: int | None = None
-    """Version of the metric catalog the relevance rules ran against."""
+    """Version of the metric catalog the relevance rules ran against.
+
+    None when the run reached route without the relevance step (a turn or time limit was
+    hit, or no draft passed validation), so a missing value means "not checked", not
+    "checked against no catalog".
+    """
 
     @property
     def ungrounded(self) -> list[NumberCheck]:

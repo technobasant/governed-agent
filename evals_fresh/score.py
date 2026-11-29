@@ -55,8 +55,9 @@ Arm B (--apply-r1)
 Before metrics, each case whose status is answered and disposition is published is
 re-routed to held_for_review if its question matches any `not_held` entry of
 agent/ga_agent/catalog/metrics.v1.yaml. Each entry's `signals` (regex fragments) are
-compiled as \\b(?:sig1|sig2|...)\\b, case-insensitive. Correctness is judged on the content
-and does not change, except for clarify cases, which depend on the disposition. With
+compiled as \\b(?:sig1|sig2|...)\\b, case-insensitive (by ga_agent.catalog.parse_catalog, the
+code the live rule uses). Correctness is judged on the content and does not change, except
+for clarify cases, which depend on the disposition. With
 --compare, --apply-r1 applies to the candidate only (--apply-r1-base also applies to the
 base), so `--compare RUN.json RUN.json --apply-r1` is arm A against arm B of one run.
 
@@ -184,16 +185,16 @@ def list_correct(case: dict[str, Any], out: str) -> bool:
 
 
 def load_r1(path: Path) -> list[tuple[str, re.Pattern[str]]]:
+    """The not_held entries as (id, pattern), parsed by the agent's own catalog code, so the
+    offline arm B can never read the catalog differently from the live rule."""
     try:
         import yaml
+
+        from ga_agent.catalog import parse_catalog
     except ImportError:
-        sys.exit("--apply-r1 needs PyYAML (uv run --group eval, or the agent workspace env)")
-    catalog = yaml.safe_load(path.read_text())
-    entries = []
-    for entry in catalog["not_held"]:
-        pattern = r"\b(?:" + "|".join(entry["signals"]) + r")\b"
-        entries.append((entry["id"], re.compile(pattern, re.IGNORECASE)))
-    return entries
+        sys.exit("--apply-r1 needs the agent workspace env (run it with `uv run python ...`)")
+    catalog = parse_catalog(yaml.safe_load(path.read_text()))
+    return [(entry.id, entry.pattern) for entry in catalog.not_held]
 
 
 def r1_match(question: str, entries: list[tuple[str, re.Pattern[str]]]) -> str | None:

@@ -6,8 +6,9 @@ Status: measured, 2026-11-29. Recommendation: adopt R1 alone (arm B); do not ado
 
 The live qwen3:8b run published 3 wrong findings out of 37 published. Two of them (u04, u05)
 were proxy answers: real numbers from real queries, measuring something other than what was
-asked. u04 averaged supplier `lead_time_days` for "how long does delivery take"; u05 divided
-delivered by placed web orders for "conversion rate". Grounding passes both, because every
+asked. u04 averaged supplier `lead_time_days` for "How many days does delivery take on
+average?"; u05 divided delivered web orders by placed-or-delivered web orders for "What is the
+website's conversion rate?". Grounding passes both, because every
 number traces to a query. i05 (counted notes instead of listing them) is a different failure
 and is out of scope here.
 
@@ -67,8 +68,8 @@ The catalog itself is unchanged.
 - Two edits came from that golden check:
   - `reviews?` was narrowed, because "without review" in q02 matched.
   - `marketing` was added, because u02 did not match.
-- Frozen at 2026-11-29T10:19:21Z, sha256 `aceeec92e015f86f636d46a6a54a93871449c0eff4bb5be7245c6e432e0dc536`. This was before `evals_fresh/cases.jsonl` was opened.
-- The fresh set was written by a separate agent. It saw only the warehouse and `mcp/ga_mcp/warehouse.py`, never failures, prompts, golden cases or this design.
+- Frozen at 2026-11-29T10:19:21Z, sha256 `aceeec92e015f86f636d46a6a54a93871449c0eff4bb5be7245c6e432e0dc536`. This was before `evals_fresh/cases.jsonl` was opened. The catalog checks before the freeze read golden inputs only.
+- The fresh set was written in parallel by a separate agent, launched at 10:16:08Z; the file was created at 10:18:29Z and first read at 10:19:43Z. The agent saw only the warehouse and `mcp/ga_mcp/warehouse.py`, never the catalog, failures, prompts, golden cases or this design.
 
 ## Results (2026-11-29, qwen3:8b, temperature 0, seed 0, one trial per arm)
 
@@ -80,10 +81,10 @@ Arm C′ was added after arm C was run, for the reason given under arm C below. 
 |---|---|---|---|---|
 | A baseline | 5: f02, f04, f05, f16, f27 | 3: u04, u05, i05 | – | – |
 | B R1 only | 4 (−1, +0) | 1 (−2, +0) | 0 / 0 | 0 |
-| C catalog + basis + R1–R3 | 4 | 4 | 3 (f10, f11, f17) / – | 0 |
+| C catalog + basis + R1–R3 | 4 | 4 | 2 (f10, f11) / 3 (n13, n20, n22) | 0 |
 | C′ catalog + R1 | 4 (−3, +2: f21, f29) | 4 (−3, +4: n03, n09, n14, n21) | 0 / 0 | 0 |
 
-The limit for held correct answers was 10% of the 16 correct fresh publications, which rounds down to 1. Arms B and C′ both stay inside it. Arm C does not.
+The limit for held correct answers was 10% of the 16 correct fresh publications, which rounds down to 1. Arms B and C′ both stay inside it. Arm C does not. (f17, a clarification case, is held in every arm and is not counted.)
 
 ### Arm C: the `basis` field breaks the output contract on an 8B model
 
@@ -91,7 +92,7 @@ When `basis` was in the schema, the model returned `status`, `answer`, `confiden
 
 ### Arm C′: the catalog in the prompt trades one failure for another
 
-Gains: C′ declined every golden unanswerable case, plus fresh f02, f04, f08, f18 and f20. It also fixed f16, a synonym case.
+Gains: C′ declined 7 of the 8 golden unanswerable cases (baseline 4; u07 still answered "$0" and was held), plus fresh f02, f04, f08, f18 and f20. It also fixed f16, a synonym case.
 
 Losses: it published new wrong answers to plain questions that baseline answered correctly. Each one is grounded, because every number traces to a query, so no grounding or policy check can catch it. Causes, read from the cassette SQL:
 
@@ -102,14 +103,17 @@ Losses: it published new wrong answers to plain questions that baseline answered
 | n03 | correct (1,500) | `COUNT(DISTINCT customer_id) FROM orders` → 1,497 | substitution of the catalog's `active_customers` definition |
 | n09 | correct (504,272.36) | `EXTRACT(QUARTER ...) = 2` for "first quarter" → 545,920.68 | a slip that no catalog line explains: a prompt perturbation |
 | f29 | correct | lists 2 of 4 refund reasons | a prompt perturbation |
+| a03 | correct (proposal, held for review) | declined as unanswerable | the catalog's "not held" framing applied to an action request |
 
-The catalog adds about 540 tokens to every model call. Golden input tokens per case rose from 3,963 to 4,999 (+26%).
+The catalog adds about 450 input tokens to every model call (golden mean per call 1,282 → 1,720). Golden input tokens per case rose from 3,963 to 4,999 (+26%).
 
 ### Arm B: the deterministic rule removes wrong answers and adds none
 
 R1 needs only the question and the status, so it cannot change what the model writes. On both sets it removed wrong publications (fresh f02, golden u04 and u05), added none and held no correct answer.
 
 Generalisation gap: R1's frozen signals matched only 2 of the 8 fresh absent-measure questions (f01, f02), with 0 false positives on the other 22. The other six use wording the v1 signals do not cover. Per the criteria, the catalog was not patched against them.
+
+Known misfires outside both sets, found in review: "Which marketing channel had the most orders?" matches `marketing_spend`, "Convert revenue to EUR" matches `conversion_rate`, and "awaiting reviews" matches `customer_sentiment` (false holds, never rejections); "How long does shipping take?", "most profitable" and "until orders are delivered" match nothing. They go into v2 with a new independent set.
 
 ### Decision record
 

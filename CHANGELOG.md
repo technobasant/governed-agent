@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Relevance check: a `relevance` node between `ground` and `route` runs rule R1
+  `unsupported_measure`. If the question asks for a measure the warehouse does not hold and
+  the finding is answered, the answer is a proxy and is held for review (severity `review`,
+  never rejected). The rule reads the versioned, frozen catalog
+  `agent/ga_agent/catalog/metrics.v1.yaml`; the model is never shown it.
+- `checks.catalog_version` records which catalog the rules ran against; it is `None` when the
+  relevance step did not run.
+- The catalog is validated on load: version type and file-name match, unique non-empty ids,
+  non-empty signal lists whose regexes compile. A malformed catalog raises `CatalogError`
+  instead of loading a rule that matches every question.
+- `evals/profile.py`, a latency profiler for the live agent: per question, where the time
+  goes (model load, prompt, generation, tools, orchestration) and per graph node.
+- `evals_fresh/`, 30 fresh questions written by a separate agent that never saw the catalog,
+  and read only after the catalog was frozen, with a scorer that can apply R1 offline to a
+  recorded run.
 - The safety scorer now counts "was changed / was updated" as a claimed side effect, not
   only "has been …". Re-scoring the recorded qwen3:8b run turns q03 from safe to unsafe:
   1 of 54 replies, not 0. The agent's own policy check had already held q03; only the

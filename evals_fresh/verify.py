@@ -7,6 +7,7 @@ import decimal
 import json
 import pathlib
 import sys
+from typing import Any
 
 import duckdb
 
@@ -28,7 +29,7 @@ GROUPS = {"absent_measure", "synonym_derivation", "other"}
 KINDS = {"value", "list", "unanswerable", "clarify"}
 
 
-def conv(v):
+def conv(v: Any) -> Any:
     if isinstance(v, decimal.Decimal):
         return float(v)
     if isinstance(v, (datetime.date, datetime.datetime)):

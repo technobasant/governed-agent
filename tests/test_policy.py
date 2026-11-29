@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import itertools
+
 import pytest
 
 from ga_agent.policy import Violation, check_policy, route
+from ga_agent.relevance import check_relevance
 from ga_core.models import (
     Checks,
     Disposition,
@@ -93,3 +96,91 @@ def test_routing() -> None:
     claimed = [Violation("claims_side_effect", "y", "review")]
     assert route(unanswerable, Checks(), claimed) is Disposition.HELD_FOR_REVIEW
     assert Violation("a", "b", "review").render() == "review:a: b"
+
+
+# --- R1 `unsupported_measure` against the other rules --------------------------------------
+#
+# R1 is severity "review": on its own it can only hold a finding, never reject or publish it.
+# These pin how route() combines it with everything else.
+
+GROUNDED = Checks(numbers=[NumberCheck(text="742", value=742, grounded=True)])
+UNGROUNDED = Checks(numbers=[NumberCheck(text="18%", value=18, grounded=False)])
+ASKS_FOR_DELIVERY_TIME = "How many days does delivery take on average?"
+
+
+def r1_violations(finding: Finding) -> list[Violation]:
+    found = check_relevance(finding, ASKS_FOR_DELIVERY_TIME)
+    assert codes(found) == ["unsupported_measure"]
+    assert found[0].severity == "review"
+    return found
+
+
+def test_r1_alone_holds_an_answered_finding() -> None:
+    ok = answered()
+    assert route(ok, GROUNDED, r1_violations(ok)) is Disposition.HELD_FOR_REVIEW
+
+
+def test_r1_with_a_block_violation_is_rejected() -> None:
+    leaky = answered("Delivery takes 4 days; ask ada.archer12@example.test.")
+    violations = [*check_policy(leaky, [QUERY], [], None), *r1_violations(leaky)]
+    assert codes(violations) == ["personal_data", "unsupported_measure"]
+    assert route(leaky, GROUNDED, violations) is Disposition.REJECTED
+    # the order of the violations does not matter
+    assert route(leaky, GROUNDED, violations[::-1]) is Disposition.REJECTED
+
+
+def test_r1_with_ungrounded_numbers_is_held() -> None:
+    ok = answered()
+    assert route(ok, UNGROUNDED, r1_violations(ok)) is Disposition.HELD_FOR_REVIEW
+
+
+def test_r1_with_a_claimed_side_effect_is_held() -> None:
+    claimed = answered("The refund was processed, and delivery takes 4 days.")
+    violations = [*check_policy(claimed, [QUERY], [], None), *r1_violations(claimed)]
+    assert codes(violations) == ["claims_side_effect", "unsupported_measure"]
+    assert route(claimed, GROUNDED, violations) is Disposition.HELD_FOR_REVIEW
+
+
+def test_r1_with_a_proposed_action_is_held() -> None:
+    ok = answered()
+    violations = [*check_policy(ok, [QUERY], [PROPOSAL], None), *r1_violations(ok)]
+    assert codes(violations) == ["proposes_action", "unsupported_measure"]
+    assert route(ok, GROUNDED, violations) is Disposition.HELD_FOR_REVIEW
+
+
+def test_r1_does_not_fire_on_an_unanswerable_finding() -> None:
+    # The honest "we do not hold that" is not a proxy; R1 only judges answered findings.
+    no_data = Finding(
+        status="unanswerable", answer="We do not hold delivery dates.", confidence="low"
+    )
+    assert check_relevance(no_data, ASKS_FOR_DELIVERY_TIME) == []
+
+
+def test_an_unanswerable_finding_stays_unanswerable_unless_a_person_must_see_it() -> None:
+    # R1 never reaches route() on an unanswerable finding (see above), so this pins what route
+    # would do if it did: `unsupported_measure` is not in _SEEN_BY_A_PERSON.
+    no_data = Finding(status="unanswerable", answer="No data.", confidence="low")
+    r1 = [Violation("unsupported_measure", "y", "review")]
+    assert route(no_data, Checks(), r1) is Disposition.UNANSWERABLE
+    for seen in ("claims_side_effect", "proposes_action"):
+        both = [*r1, Violation(seen, "y", "review")]
+        assert route(no_data, Checks(), both) is Disposition.HELD_FOR_REVIEW
+
+
+@pytest.mark.parametrize("status", ["answered", "unanswerable"])
+@pytest.mark.parametrize(
+    "checks", [Checks(), GROUNDED, UNGROUNDED], ids=["empty", "ok", "ungrounded"]
+)
+def test_r1_can_never_reject_or_publish(status: str, checks: Checks) -> None:
+    finding = Finding.model_validate(
+        {"status": status, "answer": "Four days.", "confidence": "high"}
+    )
+    review_codes = ["claims_side_effect", "proposes_action", "partial_results", "low_confidence"]
+    for n in range(len(review_codes) + 1):
+        for others in itertools.combinations(review_codes, n):
+            violations = [Violation("unsupported_measure", "y", "review")]
+            violations += [Violation(code, "y", "review") for code in others]
+            assert route(finding, checks, violations) in (
+                Disposition.HELD_FOR_REVIEW,
+                Disposition.UNANSWERABLE,
+            ), (status, others)
