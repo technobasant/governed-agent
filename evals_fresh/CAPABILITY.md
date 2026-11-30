@@ -1,7 +1,7 @@
 # What the warehouse can and cannot answer
 
 Source: the DuckDB warehouse (`data/warehouse.duckdb`) and the generator that defines its tables
-(`mcp/ga_mcp/warehouse.py`). Fictional homewares retailer, Lumen & Loom. All amounts are USD.
+(`mcp/ga_mcp/warehouse.py`). Lumen & Loom, an online homewares retailer. All amounts are USD.
 Row counts below were taken from the warehouse read-only.
 
 ## Tables
