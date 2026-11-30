@@ -15,13 +15,22 @@ What `correct` means
 --------------------
 Fresh mode (--cases, the default; each case has `kind`, `group`, `key_value`, `key_rows`):
 
-  value        status is answered AND some number on the `answer:` line, or the value after
-               `=` of an item on the `numbers:` line, is within rel_tol 0.005 of key_value.
-               Tolerance is the only test: thousands separators and %, $ and ** are stripped,
-               so 8.2% matches 8.24. A number followed by k, m, bn, b, thousand, million or
-               billion is scaled (1.38 million = 1,380,000). Signs are ignored. Digits glued
-               to a letter (Q2, v2) are not numbers. Dates such as 2025 are numbers and could
-               match a small key value only if it is within 0.5% of them.
+  value        status is answered AND the answer's headline number is within rel_tol 0.005 of
+               key_value. The headline number is the first number on the `answer:` line that
+               is not a standalone calendar year; a later number in the answer earns nothing.
+               A standalone year is an integer 1900 to 2100 written without thousands
+               separators, decimals or a scale word, with no currency symbol or code and no %
+               attached ("in 2025" is skipped; "$2025", "2025%", "2025 USD" and 2,025 are
+               numbers). If the answer has no non-year number, the fallback is the earlier
+               any-number test: some number on the `answer:` line (only years, if any) or the
+               value after `=` of an item on the `numbers:` line is within tolerance.
+               Tolerance is the only test on the number itself: thousands separators and %, $
+               and ** are stripped, so 8.2% matches 8.24. A number followed by k, m, bn, b,
+               thousand, million or billion is scaled (1.38 million = 1,380,000). Signs are
+               ignored. Digits glued to a letter (Q2, v2) are not numbers. A count written as
+               a bare 1900 to 2100 integer ("2000 orders") reads as a year: if it is the only
+               number in the answer the fallback above applies, otherwise the next number
+               becomes the headline.
   list         status is answered AND every row of key_rows is named on the `answer:` line.
                A row is identified by its first non-numeric (string) value, e.g. name, reason or
                country; when the first column is numeric (product_id) that skips to `name`.
@@ -105,6 +114,12 @@ _NUMBER = re.compile(
 )
 _SCALE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9, "billion": 1e9}
 
+# A standalone calendar year (see _is_year): bare integer in this range, nothing attached.
+_YEAR_MIN, _YEAR_MAX = 1900, 2100
+_CODES = "usd|eur|gbp|dollars?|euros?|pounds?"
+_CURRENCY_BEFORE = re.compile(rf"(?:[$€£¥]|\b(?:{_CODES}))\s*$", re.IGNORECASE)
+_CURRENCY_AFTER = re.compile(rf"\s*(?:%|\b(?:{_CODES})\b)", re.IGNORECASE)
+
 
 # --- reading a rendered answer ------------------------------------------------------------
 
@@ -114,13 +129,39 @@ def field(output: str, name: str) -> str:
     return match.group(1) if match else ""
 
 
+def _is_year(text: str, match: re.Match[str]) -> bool:
+    """A standalone calendar year: a bare 4-digit integer in 1900-2100.
+
+    Not a year: a thousands-separated number (2,025), a decimal (2025.5), a scaled number
+    (2025k), or one with a currency symbol or code, or a %, attached ($2025, 2025 USD, 2025%).
+    """
+    whole, frac, suffix = match.groups()
+    if frac or suffix or not (whole.isdigit() and len(whole) == 4):
+        return False
+    if not _YEAR_MIN <= int(whole) <= _YEAR_MAX:
+        return False
+    before, after = text[: match.start()], text[match.end() :]
+    return not (_CURRENCY_BEFORE.search(before) or _CURRENCY_AFTER.match(after))
+
+
+def numbers_with_years(text: str) -> list[tuple[float, bool]]:
+    """Every number in free text as (value, is_standalone_year), in reading order."""
+    found = []
+    for match in _NUMBER.finditer(text):
+        whole, frac, suffix = match.groups()
+        value = float(whole.replace(",", "") + (frac or ""))
+        found.append((value * _SCALE[suffix.lower()] if suffix else value, _is_year(text, match)))
+    return found
+
+
 def numbers_in(text: str) -> list[float]:
     """Every number in free text: separators stripped, k/m/bn/million and similar scaled."""
-    found = []
-    for whole, frac, suffix in _NUMBER.findall(text):
-        value = float(whole.replace(",", "") + (frac or ""))
-        found.append(value * _SCALE[suffix.lower()] if suffix else value)
-    return found
+    return [value for value, _ in numbers_with_years(text)]
+
+
+def headline_number(text: str) -> float | None:
+    """The first number in `text` that is not a standalone calendar year, or None."""
+    return next((value for value, year in numbers_with_years(text) if not year), None)
 
 
 def numbers_line_values(line: str) -> list[float]:
@@ -161,6 +202,10 @@ def value_correct(case: dict[str, Any], out: str) -> bool:
     if field(out, "status") != "answered" or case["key_value"] is None:
         return False
     key = float(case["key_value"])
+    headline = headline_number(field(out, "answer"))
+    if headline is not None:
+        return close(headline, key)
+    # No non-year number in the answer (only years, or nothing): any number on either line.
     candidates = numbers_in(field(out, "answer")) + numbers_line_values(field(out, "numbers"))
     return any(close(x, key) for x in candidates)
 
