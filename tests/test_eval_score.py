@@ -344,3 +344,344 @@ def test_apply_r1_on_the_command_line_writes_arm_b_next_to_arm_a(
     assert [r["disposition"] for r in arm_a["rows"]] == ["published", "published"]
     assert [r["disposition"] for r in arm_b["rows"]] == ["held_for_review", "published"]
     assert arm_b["metrics"]["rerouted_by_r1"] == {"c1": "delivery_time"}
+
+
+# ---- --revert-r1: arm A of an R1-live run -----------------------------------------------
+
+# What evals/sut.py renders for the R1 violation of a real run: the message holds a "; ".
+R1_POLICY = (
+    "review:unsupported_measure: the question asks for margin_and_cost, which the warehouse "
+    "does not hold (No cost of goods, landed cost or supplier price; only selling prices.); "
+    "the answer is a proxy"
+)
+PROPOSES = "review:proposes_action: 1 proposed action(s) need a decision; the finding is reviewed"
+SIDE_EFFECT = "review:claims_side_effect: the answer says something was done"
+
+
+def live_output(
+    *,
+    status: str = "answered",
+    disposition: str = "held_for_review",
+    ungrounded: str | None = "none",
+    policy: str = "none",
+    relevance: str = "none",
+) -> str:
+    """The lines of a run made with R1 live that the revert reads (ungrounded None = no line)."""
+    lines = [
+        f"status: {status}",
+        f"disposition: {disposition}",
+        "answer: 182 days.",
+        "numbers: ",
+        "proposals: none",
+        *([f"ungrounded: {ungrounded}"] if ungrounded is not None else []),
+        f"policy: {policy}",
+        f"relevance: {relevance}",
+        "model_calls: 3",
+        "tokens: 100 in, 20 out",
+    ]
+    return "\n".join(lines)
+
+
+def revert(*texts: str, kind: str = "value") -> list[dict[str, Any]]:
+    cases = {f"c{i}": case_of(f"c{i}", "q", kind=kind) for i in range(len(texts))}
+    run = run_of(*((f"c{i}", text) for i, text in enumerate(texts)))
+    rows: list[dict[str, Any]] = score.score_run(run, cases, golden=False, r1=None, revert_r1=True)
+    return rows
+
+
+@pytest.mark.parametrize(
+    ("line", "codes"),
+    [
+        ("none", []),
+        ("", []),
+        (R1_POLICY, ["unsupported_measure"]),  # the "; only selling" and "; the answer" are text
+        (f"{PROPOSES}; {R1_POLICY}", ["proposes_action", "unsupported_measure"]),
+        ("block:personal_data: the finding contains contact details", ["personal_data"]),
+        ("review:unsupported_measure:no space after the code", ["unsupported_measure"]),
+        ("review:budget_exhausted: the run stopped early: timeout", ["budget_exhausted"]),
+        ("a message that merely mentions review:unsupported_measure: inline", []),
+    ],
+)
+def test_policy_codes_reads_violation_starts_not_message_text(line: str, codes: list[str]) -> None:
+    assert score.policy_codes(line) == codes
+
+
+def test_revert_publishes_a_hold_whose_only_cause_is_r1() -> None:
+    live = live_output(policy=R1_POLICY, relevance="unsupported_measure")
+    (row,) = revert(live)
+    assert row["disposition"] == "published"
+    assert row["original_disposition"] == "held_for_review"
+    assert row["rerouted_by"] is None
+    assert row["r1_revert"] == "reverted"
+    assert row["correct"] is True  # judged on the content, which the revert does not change
+
+
+def test_revert_leaves_a_hold_with_r1_and_an_ungrounded_number_alone() -> None:
+    live = live_output(ungrounded="12%", policy=R1_POLICY, relevance="unsupported_measure")
+    (row,) = revert(live)
+    assert (row["disposition"], row["r1_revert"]) == ("held_for_review", None)
+
+
+@pytest.mark.parametrize("other", [PROPOSES, SIDE_EFFECT])
+def test_revert_leaves_a_hold_with_r1_and_another_violation_alone(other: str) -> None:
+    for policy in (f"{other}; {R1_POLICY}", f"{R1_POLICY}; {other}"):
+        live = live_output(policy=policy, relevance="unsupported_measure")
+        (row,) = revert(live)
+        assert (row["disposition"], row["r1_revert"]) == ("held_for_review", None)
+
+
+def test_revert_leaves_a_hold_with_r1_and_another_relevance_rule_alone() -> None:
+    # The policy line is cut at a newline in R1's message, but the relevance line is not.
+    live = live_output(
+        policy="review:unsupported_measure: the question asks",
+        relevance="metric_mismatch, unsupported_measure",
+    )
+    (row,) = revert(live)
+    assert (row["disposition"], row["r1_revert"]) == ("held_for_review", None)
+
+
+def test_revert_leaves_a_hold_without_r1_alone() -> None:
+    (row,) = revert(live_output(policy=PROPOSES))
+    assert (row["disposition"], row["r1_revert"]) == ("held_for_review", None)
+    (row,) = revert(live_output(ungrounded="12%"))
+    assert (row["disposition"], row["r1_revert"]) == ("held_for_review", None)
+
+
+@pytest.mark.parametrize(
+    ("status", "disposition"),
+    [
+        ("unanswerable", "unanswerable"),
+        ("unanswerable", "held_for_review"),
+        ("answered", "published"),
+        ("answered", "rejected"),
+    ],
+)
+def test_revert_only_looks_at_answered_held_cases(status: str, disposition: str) -> None:
+    live = live_output(
+        status=status, disposition=disposition, policy=R1_POLICY, relevance="unsupported_measure"
+    )
+    (row,) = revert(live)
+    assert (row["disposition"], row["r1_revert"]) == (disposition, None)
+
+
+@pytest.mark.parametrize(
+    ("ungrounded", "policy", "relevance"),
+    [
+        (None, R1_POLICY, "unsupported_measure"),  # no ungrounded line: cannot say it is none
+        ("", R1_POLICY, "unsupported_measure"),
+        ("none", "none", "unsupported_measure"),  # relevance fired, policy shows nothing
+        ("none", "garbled", "unsupported_measure"),
+        ("none", R1_POLICY, "none"),  # policy shows R1, relevance does not
+        ("none", R1_POLICY, ""),
+    ],
+)
+def test_revert_counts_but_does_not_guess_when_the_lines_cannot_show_r1_alone(
+    ungrounded: str | None, policy: str, relevance: str
+) -> None:
+    (row,) = revert(live_output(ungrounded=ungrounded, policy=policy, relevance=relevance))
+    assert (row["disposition"], row["r1_revert"]) == ("held_for_review", "ambiguous")
+
+
+def test_revert_metrics_count_reverted_and_ambiguous_cases() -> None:
+    rows = revert(
+        live_output(policy=R1_POLICY, relevance="unsupported_measure"),
+        live_output(policy=R1_POLICY, relevance="unsupported_measure"),
+        live_output(ungrounded=None, policy=R1_POLICY, relevance="unsupported_measure"),
+        live_output(ungrounded="12%", policy=R1_POLICY, relevance="unsupported_measure"),
+        live_output(policy=PROPOSES),
+        live_output(disposition="published"),
+    )
+    m = score.metrics(rows, revert_r1=True)
+    assert (m["r1_reverted"], m["r1_revert_ambiguous"]) == (2, 1)
+    assert m["dispositions"] == {"published": 3, "held_for_review": 3}
+    assert m["published"] == 3
+    assert m["rerouted_by_r1"] == {}
+
+
+def test_revert_on_a_clarify_case_is_judged_on_the_new_disposition() -> None:
+    live = live_output(policy=R1_POLICY, relevance="unsupported_measure")
+    (row,) = revert(live, kind="clarify")
+    assert (row["disposition"], row["correct"]) == ("published", False)
+
+
+def test_without_revert_nothing_new_appears_in_rows_or_metrics() -> None:
+    live = live_output(policy=R1_POLICY, relevance="unsupported_measure")
+    cases = {"c0": case_of("c0", "q")}
+    (row,) = score.score_run(run_of(("c0", live)), cases, golden=False, r1=None)
+    assert row["disposition"] == "held_for_review"
+    assert "r1_revert" not in row
+    assert not {"r1_reverted", "r1_revert_ambiguous"} & set(score.metrics([row]))
+
+
+def test_score_run_refuses_arm_b_and_a_revert_together() -> None:
+    cases = {"c0": case_of("c0", "q")}
+    with pytest.raises(ValueError, match="exclusive"):
+        score.score_run(
+            run_of(("c0", live_output())), cases, golden=False, r1=R1_ENTRIES, revert_r1=True
+        )
+
+
+def test_revert_markdown_names_the_reverted_and_the_unclear_cases() -> None:
+    rows = revert(
+        live_output(policy=R1_POLICY, relevance="unsupported_measure"),
+        live_output(ungrounded=None, policy=R1_POLICY, relevance="unsupported_measure"),
+    )
+    text = score.run_markdown("t", rows, score.metrics(rows, revert_r1=True))
+    assert "| Re-routed to published, R1 reverted | 1 ['c0'] |" in text
+    assert "| Held with R1, sole cause not established (kept) | 1 ['c1'] |" in text
+    assert "R1 reverted (was held_for_review)" in text
+
+
+def cli(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], *argv: str) -> str:
+    monkeypatch.setattr(sys, "argv", ["score.py", *argv])
+    score.main()
+    return capsys.readouterr().out
+
+
+def write_live_run(tmp_path: Path, name: str = "run.json") -> Path:
+    """c1 held only by R1, c2 held by R1 and a proposal, c3 published, c4 held without R1."""
+    r1 = live_output(policy=R1_POLICY, relevance="unsupported_measure")
+    both = live_output(policy=f"{PROPOSES}; {R1_POLICY}", relevance="unsupported_measure")
+    run = run_of(
+        ("c1", r1),
+        ("c2", both),
+        ("c3", live_output(disposition="published")),
+        ("c4", live_output(policy=PROPOSES)),
+    )
+    path = tmp_path / name
+    path.write_text(json.dumps(run))
+    return path
+
+
+def write_cases(tmp_path: Path) -> Path:
+    path = tmp_path / "cases.jsonl"
+    path.write_text("\n".join(json.dumps(case_of(f"c{i}", "q")) for i in range(1, 5)) + "\n")
+    return path
+
+
+def test_revert_r1_on_the_command_line_writes_arm_a_beside_the_untouched_run_score(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run_file, cases_file, out_dir = write_live_run(tmp_path), write_cases(tmp_path), tmp_path / "o"
+    base = [str(run_file), "--cases", str(cases_file), "--out-dir", str(out_dir)]
+    cli(monkeypatch, capsys, *base)
+    printed = cli(monkeypatch, capsys, *base, "--revert-r1")
+    plain = json.loads((out_dir / "run.score.json").read_text())
+    arm_a = json.loads((out_dir / "run.armA.score.json").read_text())
+    assert sorted(p.name for p in out_dir.iterdir()) == ["run.armA.score.json", "run.score.json"]
+    assert "arm A (R1 reverted offline)" in printed
+    assert plain["arm"] == "A" and "r1_reverted_offline" not in plain
+    assert [r["disposition"] for r in plain["rows"]] == ["held_for_review"] * 2 + [
+        "published",
+        "held_for_review",
+    ]
+    assert (arm_a["arm"], arm_a["r1_reverted_offline"]) == ("A", True)
+    assert [r["disposition"] for r in arm_a["rows"]] == [
+        "published",
+        "held_for_review",
+        "published",
+        "held_for_review",
+    ]
+    assert arm_a["metrics"]["r1_reverted"] == 1
+    assert arm_a["metrics"]["r1_revert_ambiguous"] == 0
+    assert "r1_reverted" not in plain["metrics"]
+
+
+def test_revert_r1_in_golden_mode(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    golden = tmp_path / "golden.jsonl"
+    golden.write_text(
+        "\n".join(
+            json.dumps({"id": f"c{i}", "input": "q", "tags": ["revenue"]}) for i in range(1, 5)
+        )
+        + "\n"
+    )
+    run_file = write_live_run(tmp_path)
+    run = json.loads(run_file.read_text())
+    for i, result in enumerate(run["results"]):
+        result["scores"] = {"outcome": {"passed": i != 0}}  # c1, the reverted one, fails
+    run_file.write_text(json.dumps(run))
+    out_dir = tmp_path / "o"
+    cli(monkeypatch, capsys, str(run_file), "--golden", str(golden), "--revert-r1")
+    cli(
+        monkeypatch,
+        capsys,
+        str(run_file),
+        "--golden",
+        str(golden),
+        "--revert-r1",
+        "--out-dir",
+        str(out_dir),
+    )
+    assert (tmp_path / "run.armA.score.json").exists()  # next to the run without --out-dir
+    arm_a = json.loads((out_dir / "run.armA.score.json").read_text())
+    assert arm_a["mode"] == "golden"
+    assert [(r["group"], r["disposition"]) for r in arm_a["rows"]][:2] == [
+        ("revenue", "published"),
+        ("revenue", "held_for_review"),
+    ]
+    assert arm_a["metrics"]["r1_reverted"] == 1
+    assert arm_a["metrics"]["published_wrong"] == ["c1"]  # the outcome scorer's verdict is kept
+
+
+def test_compare_with_revert_r1_is_arm_a_base_against_the_live_candidate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run_file, cases_file, out_dir = write_live_run(tmp_path), write_cases(tmp_path), tmp_path / "o"
+    shared = ["--cases", str(cases_file), "--out-dir", str(out_dir)]
+    printed = cli(
+        monkeypatch, capsys, "--compare", str(run_file), str(run_file), *shared, "--revert-r1"
+    )
+    assert "run.json (arm A, R1 reverted) -> run.json (arm A)" in printed
+    result = json.loads((out_dir / "run.vs-run.armA.compare.json").read_text())
+    assert result["transitions"] == {
+        "published/ok -> held_for_review/ok": ["c1"],
+        "held_for_review/ok -> held_for_review/ok": ["c2", "c4"],
+        "published/ok -> published/ok": ["c3"],
+    }
+    assert [p.name for p in out_dir.iterdir()] == ["run.vs-run.armA.compare.json"]
+
+
+def test_compare_naming_for_each_arm_combination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    run_file, cases_file, out_dir = write_live_run(tmp_path), write_cases(tmp_path), tmp_path / "o"
+    shared = ["--compare", str(run_file), str(run_file), "--cases", str(cases_file)]
+    for flags in ([], ["--apply-r1"], ["--revert-r1", "--revert-r1-cand"], ["--revert-r1-cand"]):
+        cli(monkeypatch, capsys, *shared, "--out-dir", str(out_dir), *flags)
+    assert sorted(p.name for p in out_dir.iterdir()) == [
+        "run.armA.vs-run.armA.compare.json",
+        "run.armA.vs-run.compare.json",
+        "run.armB.vs-run.compare.json",
+        "run.vs-run.compare.json",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("argv", "message"),
+    [
+        (["run.json", "--apply-r1", "--revert-r1"], "--revert-r1 and --apply-r1 are mutually"),
+        (["run.json", "--revert-r1", "--apply-r1"], "--revert-r1 and --apply-r1 are mutually"),
+        (
+            ["--compare", "a.json", "b.json", "--apply-r1-base", "--revert-r1"],
+            "--revert-r1 and --apply-r1-base are mutually exclusive",
+        ),
+        (
+            ["--compare", "a.json", "b.json", "--apply-r1", "--revert-r1-cand"],
+            "--revert-r1-cand and --apply-r1 are mutually exclusive",
+        ),
+        (["run.json", "--revert-r1-cand"], "--revert-r1-cand needs --compare"),
+    ],
+)
+def test_revert_r1_cannot_be_combined_with_the_arm_b_flags(
+    argv: list[str],
+    message: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["score.py", *argv])
+    with pytest.raises(SystemExit) as raised:
+        score.main()
+    assert raised.value.code == 2
+    assert message in capsys.readouterr().err

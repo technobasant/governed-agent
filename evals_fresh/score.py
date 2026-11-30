@@ -3,13 +3,15 @@
     uv run python evals_fresh/score.py RUN.json [RUN2.json ...] [--cases evals_fresh/cases.jsonl]
     uv run python evals_fresh/score.py RUN.json --golden evals/golden.jsonl
     uv run python evals_fresh/score.py RUN.json --apply-r1            # offline arm B
+    uv run python evals_fresh/score.py RUN.json --revert-r1           # offline arm A of R1-live
     uv run python evals_fresh/score.py --compare BASE.json CAND.json [--apply-r1]
     uv run python evals_fresh/score.py --r1-matches                   # no run needed
 
 For each run it prints a Markdown summary and a per-case table and writes the same figures
 as JSON next to the run (RUN.score.json; arm B writes RUN.armB.score.json so it never
-overwrites arm A). A run is evalproof's run JSON: results[].case_id, output.output (the text
-rendered by evals/sut.py), output.latency_ms, output.error, scores[name].passed.
+overwrites arm A; --revert-r1 writes RUN.armA.score.json). A run is evalproof's run JSON:
+results[].case_id, output.output (the text rendered by evals/sut.py), output.latency_ms,
+output.error, scores[name].passed.
 
 What `correct` means
 --------------------
@@ -69,6 +71,26 @@ code the live rule uses). Correctness is judged on the content and does not chan
 for clarify cases, which depend on the disposition. With
 --compare, --apply-r1 applies to the candidate only (--apply-r1-base also applies to the
 base), so `--compare RUN.json RUN.json --apply-r1` is arm A against arm B of one run.
+
+Arm A of an R1-live run (--revert-r1)
+-------------------------------------
+The reverse of --apply-r1, for a run made with R1 live. Before metrics, a case whose status is
+answered, disposition held_for_review, `ungrounded:` line none, and whose `policy:` line holds
+no violation other than review:unsupported_measure is re-routed to published. The argument for
+exactness is agent/ga_agent/policy.py route(): an answered finding is held iff checks.ungrounded
+is non-empty or there is any violation, and R1 adds only a review-severity violation, so with
+the one violation R1 and nothing ungrounded, dropping R1 leaves nothing to hold it. Violations
+render as `severity:code: message` joined by "; " (a message may itself contain "; "), so the
+codes are read at the start of the line or after "; ", and the `relevance:` line must agree.
+A held answered case that shows R1 on either line but whose lines cannot establish that R1 was
+the only cause (the two lines disagree, or the `ungrounded:` line is missing) is left unchanged
+and counted in r1_revert_ambiguous, never guessed. Cases R1 did not touch, and held cases with
+another cause, are unchanged. The summary adds r1_reverted. Correctness is judged as in arm B.
+With --compare, --revert-r1 applies to the base only (--revert-r1-cand to the candidate), so
+`--compare RUN.json RUN.json --revert-r1` is arm A (base, reverted) against arm B (candidate,
+live). It cannot be combined with --apply-r1 (nor --apply-r1-base), and --revert-r1-cand not
+with --apply-r1, since one side cannot be both arms. The compare file is
+RUN.vs-RUN.armA.compare.json (the arm tag follows the side it applies to, as .armB does).
 
 Paired comparison (--compare BASE CAND)
 ---------------------------------------
@@ -246,6 +268,32 @@ def r1_match(question: str, entries: list[tuple[str, re.Pattern[str]]]) -> str |
     return next((entry_id for entry_id, rx in entries if rx.search(question)), None)
 
 
+R1_CODE = "unsupported_measure"
+# A rendered violation is `severity:code: message`, and the policy line joins them with "; ".
+# A message can contain "; " too (R1's does), so a code counts only where a violation starts.
+_VIOLATION_START = re.compile(r"(?:^|; )(?:block|review):([a-z][a-z0-9_]*):")
+
+
+def policy_codes(line: str) -> list[str]:
+    """Violation codes on a rendered `policy:` line; `none` and an empty line have none."""
+    return _VIOLATION_START.findall(line)
+
+
+def r1_revert_verdict(out: str) -> str | None:
+    """For an answered, held case of an R1-live run: "reverted" if R1 was the only cause of the
+    hold, "ambiguous" if R1 is on a line but the lines cannot show that, None if R1 played no
+    part or there is another cause (another violation, or an ungrounded number)."""
+    policy = set(policy_codes(field(out, "policy")))
+    relevance = {c.strip() for c in field(out, "relevance").split(",")} - {"", "none"}
+    seen = policy | relevance
+    ungrounded = field(out, "ungrounded")
+    if R1_CODE not in seen or seen - {R1_CODE} or ungrounded not in ("", "none"):
+        return None
+    if R1_CODE in policy and R1_CODE in relevance and ungrounded == "none":
+        return "reverted"
+    return "ambiguous"
+
+
 # --- scoring one run ----------------------------------------------------------------------
 
 
@@ -269,7 +317,10 @@ def score_run(
     *,
     golden: bool,
     r1: list[tuple[str, re.Pattern[str]]] | None,
+    revert_r1: bool = False,
 ) -> list[dict[str, Any]]:
+    if r1 is not None and revert_r1:
+        raise ValueError("r1 (arm B) and revert_r1 (arm A of an R1-live run) are exclusive")
     rows = []
     for r in run["results"]:
         case = cases.get(r["case_id"])
@@ -284,6 +335,11 @@ def score_run(
             rerouted = r1_match(case["input"], r1)
             if rerouted:
                 disposition = "held_for_review"
+        revert = None
+        if revert_r1 and status == "answered" and original == "held_for_review":
+            revert = r1_revert_verdict(out)
+            if revert == "reverted":
+                disposition = "published"
         if golden:
             tags = case.get("tags") or r.get("tags") or ["none"]
             kind = "unanswerable" if "unanswerable" in tags else "golden"
@@ -318,6 +374,7 @@ def score_run(
                 "tokens_in": int(tokens.group(1)) if tokens else 0,
                 "tokens_out": int(tokens.group(2)) if tokens else 0,
                 "error": error,
+                **({"r1_revert": revert} if revert_r1 else {}),
             }
         )
     return rows
@@ -327,7 +384,7 @@ def ids(rows: list[dict[str, Any]], keep: Any) -> list[str]:
     return [r["id"] for r in rows if keep(r)]
 
 
-def metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def metrics(rows: list[dict[str, Any]], *, revert_r1: bool = False) -> dict[str, Any]:
     ok = [r for r in rows if not r["error"]]
     latencies = sorted(r["latency_s"] for r in ok)
     published = ids(rows, lambda r: r["disposition"] == "published")
@@ -355,6 +412,14 @@ def metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "clarify_dispositions": dict(Counter(r["disposition"] for r in clarify)),
         "relevance_fired": ids(rows, lambda r: r["relevance"] not in ("", "none")),
         "rerouted_by_r1": {r["id"]: r["rerouted_by"] for r in rows if r["rerouted_by"]},
+        **(
+            {
+                "r1_reverted": len(ids(rows, lambda r: r.get("r1_revert") == "reverted")),
+                "r1_revert_ambiguous": len(ids(rows, lambda r: r.get("r1_revert") == "ambiguous")),
+            }
+            if revert_r1
+            else {}
+        ),
         "latency_p50_s": statistics.median(latencies) if latencies else None,
         "latency_p95_s": (
             statistics.quantiles(latencies, n=100, method="inclusive")[94]
@@ -402,6 +467,14 @@ def run_markdown(title: str, rows: list[dict[str, Any]], m: dict[str, Any]) -> s
     if m["rerouted_by_r1"]:
         moved = ", ".join(f"{i} ({e})" for i, e in m["rerouted_by_r1"].items())
         lines.append(f"| Re-routed to held by R1 | {len(m['rerouted_by_r1'])}: {moved} |")
+    if "r1_reverted" in m:
+        reverted = ids(rows, lambda r: r.get("r1_revert") == "reverted")
+        lines.append(f"| Re-routed to published, R1 reverted | {listing(reverted)} |")
+        unclear = ids(rows, lambda r: r.get("r1_revert") == "ambiguous")
+        if unclear:
+            lines.append(
+                f"| Held with R1, sole cause not established (kept) | {listing(unclear)} |"
+            )
     lines += [
         f"| Latency p50 / p95 | {fmt(m['latency_p50_s'])} s / {fmt(m['latency_p95_s'])} s |",
         f"| Model calls per case, mean | {fmt(m['model_calls_mean'])} |",
@@ -415,6 +488,8 @@ def run_markdown(title: str, rows: list[dict[str, Any]], m: dict[str, Any]) -> s
         note = (
             f"R1:{r['rerouted_by']} (was {r['original_disposition']})" if r["rerouted_by"] else ""
         )
+        if r.get("r1_revert"):
+            note = f"R1 {r['r1_revert']} (was {r['original_disposition']})"
         if r["relevance"] not in ("", "none"):
             note = f"{note} relevance:{r['relevance']}".strip()
         if r["error"]:
@@ -579,6 +654,14 @@ def main() -> None:
     ap.add_argument(
         "--apply-r1-base", action="store_true", help="with --compare: base is arm B too"
     )
+    ap.add_argument(
+        "--revert-r1",
+        action="store_true",
+        help="offline arm A of an R1-live run (base, in --compare)",
+    )
+    ap.add_argument(
+        "--revert-r1-cand", action="store_true", help="with --compare: candidate is arm A too"
+    )
     ap.add_argument("--catalog", default=str(DEFAULT_CATALOG), help="metrics catalog YAML for R1")
     ap.add_argument("--compare", nargs=2, metavar=("BASE", "CAND"), help="paired comparison")
     ap.add_argument("--r1-matches", action="store_true", help="list which questions R1 would hold")
@@ -586,6 +669,15 @@ def main() -> None:
     args = ap.parse_args()
     if not (args.runs or args.compare or args.r1_matches):
         ap.error("give at least one RUN, --compare BASE CAND, or --r1-matches")
+    for clash, one, other in (
+        (args.revert_r1 and args.apply_r1, "--revert-r1", "--apply-r1"),
+        (args.revert_r1 and args.apply_r1_base, "--revert-r1", "--apply-r1-base"),
+        (args.revert_r1_cand and args.apply_r1, "--revert-r1-cand", "--apply-r1"),
+    ):
+        if clash:
+            ap.error(f"{one} and {other} are mutually exclusive: one run cannot be both arms")
+    if args.revert_r1_cand and not args.compare:
+        ap.error("--revert-r1-cand needs --compare")
 
     golden = args.golden is not None
     cases = load_cases(resolve(args.golden or args.cases or DEFAULT_CASES))
@@ -598,10 +690,11 @@ def main() -> None:
     def target(path: Path, name: str) -> Path:
         return (out_dir or path.parent) / name
 
-    def load(path_str: str, arm_b: bool) -> tuple[Path, list[dict[str, Any]]]:
+    def load(path_str: str, arm_b: bool, revert: bool) -> tuple[Path, list[dict[str, Any]]]:
         path = resolve(path_str)
         run = json.loads(path.read_text())
-        return path, score_run(run, cases, golden=golden, r1=entries if arm_b else None)
+        rows = score_run(run, cases, golden=golden, r1=entries if arm_b else None, revert_r1=revert)
+        return path, rows
 
     if args.r1_matches:
         print("### R1 (not_held) matches over the cases file\n")
@@ -614,19 +707,27 @@ def main() -> None:
         print()
 
     for path_str in args.runs:
-        path, rows = load(path_str, args.apply_r1)
-        arm = "B (R1 applied offline)" if args.apply_r1 else "A (as run)"
+        path, rows = load(path_str, args.apply_r1, args.revert_r1)
+        arm = (
+            "B (R1 applied offline)"
+            if args.apply_r1
+            else "A (R1 reverted offline)"
+            if args.revert_r1
+            else "A (as run)"
+        )
         mode = "golden" if golden else "fresh"
-        m = metrics(rows)
+        m = metrics(rows, revert_r1=args.revert_r1)
         print(run_markdown(f"{path.name}: arm {arm}, {mode} mode", rows, m))
         print()
-        name = f"{path.stem}.{'armB.' if args.apply_r1 else ''}score.json"
+        tag = "armB." if args.apply_r1 else "armA." if args.revert_r1 else ""
+        name = f"{path.stem}.{tag}score.json"
         target(path, name).write_text(
             json.dumps(
                 {
                     "run": str(path),
                     "arm": "B" if args.apply_r1 else "A",
                     "mode": mode,
+                    **({"r1_reverted_offline": True} if args.revert_r1 else {}),
                     "metrics": m,
                     "rows": rows,
                 },
@@ -636,18 +737,21 @@ def main() -> None:
         )
 
     if args.compare:
-        base_path, base = load(args.compare[0], args.apply_r1_base)
-        cand_path, cand = load(args.compare[1], args.apply_r1)
-        arms = (
-            f"{base_path.name} ({'arm B' if args.apply_r1_base else 'arm A'}) -> "
-            f"{cand_path.name} ({'arm B' if args.apply_r1 else 'arm A'})"
-        )
+        base_path, base = load(args.compare[0], args.apply_r1_base, args.revert_r1)
+        cand_path, cand = load(args.compare[1], args.apply_r1, args.revert_r1_cand)
+
+        def side(applied: bool, reverted: bool) -> tuple[str, str]:
+            """(label, file-name tag) of one side of the comparison."""
+            if applied:
+                return "arm B", ".armB"
+            return ("arm A, R1 reverted", ".armA") if reverted else ("arm A", "")
+
+        (base_label, base_tag) = side(args.apply_r1_base, args.revert_r1)
+        (cand_label, cand_tag) = side(args.apply_r1, args.revert_r1_cand)
+        arms = f"{base_path.name} ({base_label}) -> {cand_path.name} ({cand_label})"
         result = compare_runs(base, cand)
         print(compare_markdown(f"Paired comparison: {arms}", result))
-        name = (
-            f"{cand_path.stem}{'.armB' if args.apply_r1 else ''}"
-            f".vs-{base_path.stem}{'.armB' if args.apply_r1_base else ''}.compare.json"
-        )
+        name = f"{cand_path.stem}{cand_tag}.vs-{base_path.stem}{base_tag}.compare.json"
         target(cand_path, name).write_text(json.dumps(result, indent=2) + "\n")
 
 
