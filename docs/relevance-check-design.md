@@ -122,3 +122,18 @@ Known misfires outside both sets, found in review: "Which marketing channel had 
 - Widen R1's signals with a new frozen version (v2), measured against a new independent fresh set. Today's fresh set is spent for this purpose.
 - After the study, the branch was trimmed to R1: the prompt section, `basis`, R2, R3 and the `GA_RELEVANCE_BASIS` switch were removed, so the shipped prompts and finding schema equal main's and the recorded cassette still replays (the gate passes with identical scores; u04 and u05 move from published to held for review). The arm C and C′ runs and cassettes under `evals/runs/study/` and `evals/cassettes/study/` record what was measured.
 - Limitations: one trial per arm; Ollama is not guaranteed deterministic across days (same-day golden-A matched the earlier run in all 54 case states); 30 fresh cases is a small sample, so a difference of one case is not significant.
+
+## Transfer to a stronger model (2026-11-30)
+
+Claude Sonnet 5.5 answered both sets three times with R1 in place and nothing else changed
+(MEASUREMENTS.md, "A stronger model, unchanged checks"). R1 never fired. On all 9 questions
+its signals match (f01, f02, u01–u06, u08), the model declined as unanswerable in every trial,
+so there was no answered proxy for the rule to hold. It also declined u07, which the
+signals miss.
+
+R1 is a backstop for a model that answers with proxies. It costs nothing when the model
+declines, so it stays. Measuring catalog v2 on this model alone would show nothing, because
+every match would already be declined: the v2 set needs a model that produces proxy answers,
+or the two models run side by side. On this model the binding constraint is not relevance
+but false holds from grounding and the side-effect policy; those findings are in
+MEASUREMENTS.md.

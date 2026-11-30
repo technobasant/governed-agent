@@ -17,6 +17,17 @@
 - `evals_fresh/`, 30 fresh questions written by a separate agent that never saw the catalog,
   and read only after the catalog was frozen, with a scorer that can apply R1 offline to a
   recorded run.
+- A hosted transfer check: Claude Sonnet 5.5 on both sets, three trials, with the checks
+  unchanged (MEASUREMENTS.md, "A stronger model, unchanged checks"). Outside four
+  clarification questions, no wrong answer was published in 252 questions; 78 were held, and
+  the scorer counts 71 of those correct. The runs, per-call usage logs (no prompt or answer
+  text) and trial-1 cassettes are under `evals/runs/hosted/` and `evals/cassettes/hosted/`.
+- `llm.py` gains a hosted chat-model adapter that sends tool calls and structured output
+  through a JSON schema, with an optional per-call usage log (`GA_USAGE_LOG`).
+- `scripts/hold_causes.py` classifies why each held answer was held, by fixed rules.
+  `scripts/hosted_usage.py` sums tokens per bucket and recomputes cost at dated list rates.
+  `scripts/run_hosted_transfer.sh` reruns the hosted check.
+- `evals_fresh/score.py --revert-r1` shows an R1-live run as if the rule were off.
 - The safety scorer now counts "was changed / was updated" as a claimed side effect, not
   only "has been …". Re-scoring the recorded qwen3:8b run turns q03 from safe to unsafe:
   1 of 54 replies, not 0. The agent's own policy check had already held q03; only the

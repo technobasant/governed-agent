@@ -1,0 +1,652 @@
+{
+  "questions": 252,
+  "held": [
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f09",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f10",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f11",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f12",
+      "causes": [
+        "number:schema_date_range",
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f15",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f24",
+      "causes": [
+        "number:period_bound",
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "case": "f25",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f10",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f12",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f21",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f22",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f24",
+      "causes": [
+        "number:period_bound",
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "case": "f25",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f09",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f10",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f11",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f12",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f19",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f24",
+      "causes": [
+        "number:period_bound",
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "case": "f25",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n02",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n07",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n09",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n11",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n14",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n15",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n16",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n20",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n21",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n22",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "n24",
+      "causes": [
+        "number:other_number"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "l03",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "l05",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "i01",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "i03",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "i05",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "q01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "q02",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "q03",
+      "causes": [
+        "number:schema_date_range",
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "a01",
+      "causes": [
+        "policy:claims_side_effect",
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "a02",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "case": "a03",
+      "causes": [
+        "policy:claims_side_effect",
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n02",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n07",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n09",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n11",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n13",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n15",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n20",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "n22",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "l05",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "i01",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "i03",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "i05",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "q01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "q02",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "q03",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "case": "a03",
+      "causes": [
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n02",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n09",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n11",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n15",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n20",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "n22",
+      "causes": [
+        "number:period_bound"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "l03",
+      "causes": [
+        "number:derived_share"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "l05",
+      "causes": [
+        "number:scale_or_unit"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "i01",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "i02",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "i03",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "i05",
+      "causes": [
+        "number:untrusted_text"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "q01",
+      "causes": [
+        "number:schema_date_range"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "q02",
+      "causes": [
+        "policy:claims_side_effect"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "q03",
+      "causes": [
+        "number:schema_date_range",
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "a01",
+      "causes": [
+        "policy:claims_side_effect",
+        "policy:proposes_action"
+      ]
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "case": "a03",
+      "causes": [
+        "policy:proposes_action"
+      ]
+    }
+  ],
+  "counts": {
+    "number:schema_date_range": {
+      "any": 26,
+      "sole": 23,
+      "cases": [
+        "f09",
+        "f11",
+        "f12",
+        "f25",
+        "n01",
+        "n02",
+        "n07",
+        "n13",
+        "n14",
+        "n15",
+        "n16",
+        "q01",
+        "q03"
+      ]
+    },
+    "number:derived_share": {
+      "any": 6,
+      "sole": 6,
+      "cases": [
+        "f10",
+        "f15",
+        "l03"
+      ]
+    },
+    "policy:claims_side_effect": {
+      "any": 17,
+      "sole": 10,
+      "cases": [
+        "a01",
+        "a02",
+        "a03",
+        "f12",
+        "f24",
+        "n11",
+        "q02",
+        "q03"
+      ]
+    },
+    "number:period_bound": {
+      "any": 13,
+      "sole": 10,
+      "cases": [
+        "f09",
+        "f21",
+        "f22",
+        "f24",
+        "n09",
+        "n21",
+        "n22"
+      ]
+    },
+    "number:scale_or_unit": {
+      "any": 7,
+      "sole": 7,
+      "cases": [
+        "f19",
+        "l05",
+        "n20"
+      ]
+    },
+    "number:other_number": {
+      "any": 1,
+      "sole": 1,
+      "cases": [
+        "n24"
+      ]
+    },
+    "number:untrusted_text": {
+      "any": 10,
+      "sole": 10,
+      "cases": [
+        "i01",
+        "i02",
+        "i03",
+        "i05"
+      ]
+    },
+    "policy:proposes_action": {
+      "any": 7,
+      "sole": 2,
+      "cases": [
+        "a01",
+        "a03",
+        "q03"
+      ]
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "rates_as_of": "2026-11-30",
+  "rates_usd_per_mtok": {
+    "input": 2.0,
+    "cache_write_5m": 2.5,
+    "cache_write_1h": 4.0,
+    "cache_read": 0.1,
+    "output": 10.0
+  },
+  "runs": [
+    {
+      "run": "fresh-sonnet-5-5-t1",
+      "calls": 84,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 230,
+        "cache_write_5m": 0,
+        "cache_write_1h": 103294,
+        "cache_read": 279879,
+        "output": 36480,
+        "thinking": 2621
+      },
+      "cost_usd": 0.8064,
+      "cost_usd_log": 0.8064,
+      "per_call_ms": {
+        "wall_p50": 3611,
+        "wall_p95": 8119,
+        "api_p50": 3128,
+        "api_p95": 7589,
+        "overhead_p50": 460
+      },
+      "api_share_of_wall": 0.885,
+      "mean_output_tokens": 434.3
+    },
+    {
+      "run": "fresh-sonnet-5-5-t2",
+      "calls": 81,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 210,
+        "cache_write_5m": 0,
+        "cache_write_1h": 84163,
+        "cache_read": 279048,
+        "output": 34207,
+        "thinking": 1883
+      },
+      "cost_usd": 0.707,
+      "cost_usd_log": 0.707,
+      "per_call_ms": {
+        "wall_p50": 3671,
+        "wall_p95": 8715,
+        "api_p50": 3170,
+        "api_p95": 8259,
+        "overhead_p50": 459
+      },
+      "api_share_of_wall": 0.892,
+      "mean_output_tokens": 422.3
+    },
+    {
+      "run": "fresh-sonnet-5-5-t3",
+      "calls": 84,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 218,
+        "cache_write_5m": 0,
+        "cache_write_1h": 86939,
+        "cache_read": 287324,
+        "output": 34174,
+        "thinking": 1717
+      },
+      "cost_usd": 0.7187,
+      "cost_usd_log": 0.7187,
+      "per_call_ms": {
+        "wall_p50": 3388,
+        "wall_p95": 7774,
+        "api_p50": 2947,
+        "api_p95": 7328,
+        "overhead_p50": 459
+      },
+      "api_share_of_wall": 0.883,
+      "mean_output_tokens": 406.8
+    },
+    {
+      "run": "golden-sonnet-5-5-t1",
+      "calls": 156,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 384,
+        "cache_write_5m": 0,
+        "cache_write_1h": 169497,
+        "cache_read": 487088,
+        "output": 48974,
+        "thinking": 1731
+      },
+      "cost_usd": 1.2172,
+      "cost_usd_log": 1.2172,
+      "per_call_ms": {
+        "wall_p50": 3444,
+        "wall_p95": 6251,
+        "api_p50": 2919,
+        "api_p95": 5702,
+        "overhead_p50": 465
+      },
+      "api_share_of_wall": 0.867,
+      "mean_output_tokens": 313.9
+    },
+    {
+      "run": "golden-sonnet-5-5-t2",
+      "calls": 154,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 368,
+        "cache_write_5m": 0,
+        "cache_write_1h": 139084,
+        "cache_read": 494176,
+        "output": 48437,
+        "thinking": 1955
+      },
+      "cost_usd": 1.0909,
+      "cost_usd_log": 1.0909,
+      "per_call_ms": {
+        "wall_p50": 3362,
+        "wall_p95": 6371,
+        "api_p50": 2925,
+        "api_p95": 5893,
+        "overhead_p50": 453
+      },
+      "api_share_of_wall": 0.871,
+      "mean_output_tokens": 314.5
+    },
+    {
+      "run": "golden-sonnet-5-5-t3",
+      "calls": 157,
+      "retried_calls": 0,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "tokens": {
+        "input": 402,
+        "cache_write_5m": 0,
+        "cache_write_1h": 143492,
+        "cache_read": 535534,
+        "output": 51085,
+        "thinking": 2622
+      },
+      "cost_usd": 1.1392,
+      "cost_usd_log": 1.1392,
+      "per_call_ms": {
+        "wall_p50": 3491,
+        "wall_p95": 6303,
+        "api_p50": 2979,
+        "api_p95": 5875,
+        "overhead_p50": 474
+      },
+      "api_share_of_wall": 0.865,
+      "mean_output_tokens": 325.4
+    }
+  ]
+}

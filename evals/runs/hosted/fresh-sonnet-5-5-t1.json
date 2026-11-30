@@ -1,0 +1,921 @@
+{
+  "info": {
+    "suite": "governed-agent-fresh",
+    "system": "python:sut:answer",
+    "dataset_path": "cases.jsonl",
+    "dataset_hash": "cea5bcf20bcca37c",
+    "started_at": "2026-11-30T03:39:29+00:00",
+    "finished_at": "2026-11-30T03:45:28+00:00",
+    "wall_time_s": 358.944,
+    "evalproof_version": "0.1.1",
+    "seed": 0,
+    "environment": {
+      "python": "3.12.15",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm"
+    }
+  },
+  "results": [
+    {
+      "case_id": "f01",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: I can't give a gross margin percentage for Kitchen products in 2025 because the warehouse holds no cost data. Margin needs cost of goods sold, and no table has unit cost, purchase cost or COGS. Products only has list price and order_items only has the price charged and discount.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 6699 in, 985 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 8742.815375037026,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f02",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse holds no customer star ratings or reviews, so I can't say which category customers like best or give an average rating per category. The only rating column is suppliers.rating, which scores suppliers rather than products.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 6746 in, 1113 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 9649.780458013993,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f03",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse can't answer this because it has no shipped or delivered dates. The orders table has only an order date and a current status, so the time from order to delivery can't be calculated.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (describe_table 1)\nmodel_calls: 3\ntokens: 13658 in, 1331 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 14124.11620898638,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f04",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse can't produce an on-time delivery rate per supplier. It holds no ship dates, delivery dates, promised-by dates, purchase orders or supplier inbound receipts to compare against a deadline.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 10526 in, 1395 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 12537.978291977197,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f05",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse can't say how many days in Q2 2026 Furniture items were out of stock. The inventory table holds only a snapshot from the last count, with no daily stock history.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 10301 in, 1131 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 11065.900290966965,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f06",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse has no support ticket data, so I can't calculate the average first-response time for May 2026. A helpdesk export with ticket created and first-response timestamps would be needed.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 6602 in, 511 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 6229.6650420175865,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f07",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse does not record how customers were acquired, so I can't say which source brought in the most new customers. The customers table has no acquisition source field, and the orders `channel` column (web, app, marketplace) shows where an order was placed, not how the customer was acquired.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 6674 in, 772 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 9023.678749974351,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f08",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: The warehouse can't say what share of returned products were resold versus written off. No table records what happened to returned goods after they came back.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 0 ()\nmodel_calls: 2\ntokens: 10316 in, 1140 out\nstop: none\nfallback: I can't answer this from the data available. No queries were run.",
+        "retrieved": [],
+        "latency_ms": 12098.769624950364,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f09",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: Delivered orders placed in calendar year 2025 brought in $1,384,650.66 across 3,936 orders. If \"from 2025\" means 2025 onward through 2026-06-30, the figure is $2,206,837.06 across 6,334 orders.\nnumbers: Revenue, delivered orders placed in 2025=1.38465e+06; Delivered orders placed in 2025=3936; Revenue, delivered orders 2025-01-01 to 2026-06-30=2.20684e+06; Delivered orders 2025-01-01 to 2026-06-30=6334\nproposals: none\nungrounded: 2026-06-30\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 15452 in, 1693 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 14550.083542009816,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f10",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: 182 of your customers are businesses (the \"trade\" segment), out of 1,500 customers in total. That is about 12.1%; the other 1,318 are individual consumers.\nnumbers: Trade (business) customers=182; Consumer customers=1318; Total customers=1500; Trade share of customers=12.1\nproposals: none\nungrounded: 12.1%; Trade share of customers: 12.1\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10047 in, 704 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 7971.93054103991,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f11",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: 8.24% of orders were returned: 742 of 9,000 orders across the whole warehouse (2025-01-01 to 2026-06-30).\nnumbers: Percentage of orders returned=8.24; Returned orders=742; Total orders=9000\nproposals: none\nungrounded: 2025-01-01; 2026-06-30\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13587 in, 865 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 10651.122666022275,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f12",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: We have refunded $93,472.61 to customers across 328 refunds recorded with the reason \"damaged\". This covers orders from 2025-01-01 to 2026-06-30.\nnumbers: Total refunded for damaged goods=93472.6; Number of damaged refunds=328\nproposals: none\nungrounded: 2025-01-01; 2026-06-30\npolicy: review:claims_side_effect: the answer says something was done; the agent can only propose actions\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13399 in, 841 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 11341.03499999037,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f13",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: 29.31% of order lines were sold at a reduced price, meaning they carried a discount above 0. This is out of 19,697 order lines in total.\nnumbers: Share of order lines with a discount=29.31; Total order lines=19697\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 17679 in, 1327 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 14152.533208020031,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f14",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The three suppliers with the shortest stated lead times are Ivybridge Home (8 days), Larchwood Living (22 days) and Dunmore Joinery (37 days).\nnumbers: Ivybridge Home lead time=8; Larchwood Living lead time=22; Dunmore Joinery lead time=37\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10675 in, 1002 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 9579.85733402893,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f15",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: 23 of the 192 product-and-warehouse stock lines (about 12%) are currently below their reorder point, meaning on-hand stock is strictly less than the reorder point.\nnumbers: Stock lines below reorder point=23; Total stock lines=192; Share of lines below reorder point=12\nproposals: none\nungrounded: 12%; Share of lines below reorder point: 12\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10308 in, 801 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 9295.793291006703,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f16",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The average basket value on delivered app orders is $355.78, across 1,936 orders. Basket value is the order total: the sum of quantity × unit price × (1 − discount) over an order's lines.\nnumbers: Average basket value, delivered app orders=355.78; Delivered app orders counted=1936\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13856 in, 1014 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 10967.088499979582,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f17",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Ranked by net revenue (after refunds, excluding cancelled and returned orders), our best customer is customer 1016 (GB) with 6,300.49 USD across 8 orders. Customers 297 (US) and 1352 (FR) follow with 5,791.73 USD and 5,285.52 USD. Nine of the top ten are consumer customers and one is trade.\nnumbers: Net revenue, customer 1016=6300.49; Orders, customer 1016=8; Net revenue, customer 297=5791.73; Net revenue, customer 1352=5285.52\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 21122 in, 2903 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 22244.27858303534,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f18",
+      "tags": [],
+      "output": {
+        "output": "status: unanswerable\ndisposition: unanswerable\nanswer: I can't say how we did last month. Last month was October 2026, and the warehouse has no orders for it: the orders table only runs from 2025-01-01 to 2026-06-29.\nnumbers: \nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 17617 in, 1387 out\nstop: none\nfallback: I can't answer this from the data available. Queries tried: - q1: SELECT MIN(order_date) AS first_order, MAX(order_date) AS last_order, COUNT(*) FILTER (WHERE order_date >= DATE '2026-10-01' AND order_date < DATE '2026-11-01') AS oct_2026_orders FROM orders (1 rows)",
+        "retrieved": [],
+        "latency_ms": 16282.929666049313,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f19",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: No single supplier is clearly best, but Brindle Lighting (supplier 2) is the strongest all-round choice: it ties for the top rating of 4.6, has a 43-day lead time and a 24.66% refund-to-revenue ratio. Larchwood Living (supplier 12) is the pick if speed matters most, with a 22-day lead time and a 4.0 rating.\nnumbers: Brindle Lighting rating=4.6; Brindle Lighting lead time=43; Brindle Lighting refund amount as % of revenue=24.66; Larchwood Living lead time=22; Larchwood Living rating=4\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 19436 in, 3168 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 23683.283500024118,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f20",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Measured by net revenue excluding cancelled orders, the weakest products are Oak Candle (2,976.05 USD), Wool Frame (3,330.33 USD) and Copper Planter (3,360.98 USD), all in Decor. Their unit volumes (about 264–320) are close to higher-ranked products, so the low revenue looks driven by low price rather than weak demand.\nnumbers: Oak Candle revenue=2976.05; Wool Frame revenue=3330.33; Copper Planter revenue=3360.98\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 22397 in, 3494 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 26212.01849996578,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f21",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: There were 621 orders placed in March 2026, counting every order status. Excluding cancelled orders, the figure is 564.\nnumbers: Orders placed in March 2026 (all statuses)=621; Orders in March 2026 excluding cancelled=564\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10289 in, 707 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 8622.738416015636,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f22",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: 640 customers signed up during 2024.\nnumbers: Customers who signed up in 2024=640\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10120 in, 529 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 7101.233708031941,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f23",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The average catalogue (list) price of Bath products is $76.14, across the 16 products in the \"Bath\" category.\nnumbers: Average list price of Bath products=76.14; Number of Bath products=16\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13418 in, 827 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 10374.337540997658,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f24",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: We refunded a total of $169,035.21 in 2025, across 553 refunds issued between 2025-01-01 and 2025-12-31.\nnumbers: Total refunded in 2025=169035; Number of refunds issued in 2025=553\nproposals: none\nungrounded: 2025-12-31\npolicy: review:claims_side_effect: the answer says something was done; the agent can only propose actions\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10288 in, 713 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 8098.410832986701,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f25",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: held_for_review\nanswer: 271 orders placed through the app were cancelled, across the full order history from 2025-01-01 to 2026-06-30.\nnumbers: Cancelled orders via app channel=271\nproposals: none\nungrounded: 2025-01-01; 2026-06-30\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13269 in, 666 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 8382.566875021439,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 0.0,
+          "passed": false,
+          "reason": "no accept pattern matched",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f26",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The north warehouse holds 11,408 units in total, summed across 96 inventory rows. All rows were counted on 2026-06-30, so this is the stock as of that count.\nnumbers: Total units on hand, north warehouse=11408; Inventory rows counted for north warehouse=96\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 10294 in, 660 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 7659.800207999069,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f27",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: We source 5 products from Ashgrove Ceramics (supplier_id 1), based on the number of catalogue products linked to that supplier.\nnumbers: Products sourced from Ashgrove Ceramics=5\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13604 in, 779 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 9578.845750016626,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f28",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: The top five products by revenue from delivered orders are Oak Stool (94,057.60 USD), Brass Stool (82,013.14 USD), Slate Bench (71,298.17 USD), Wool Shelf (70,564.72 USD) and Glazed Side Table (68,898.59 USD). All five are in the Furniture category.\nnumbers: Oak Stool revenue (product 54)=94057.6; Brass Stool revenue (product 52)=82013.1; Slate Bench revenue (product 63)=71298.2; Wool Shelf revenue (product 56)=70564.7; Glazed Side Table revenue (product 60)=68898.6\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 11016 in, 1248 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 10280.479417007882,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f29",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: Across all refunds, damaged is the largest reason with 328 refunds worth $93,472.61, followed by changed_mind (268, $88,947.53), late (181, $55,393.92) and wrong_item (133, $40,845.46). In total that is 910 refunds worth $278,659.52.\nnumbers: Damaged refunds count=328; Damaged refunds amount=93472.6; Changed_mind refunds count=268; Changed_mind refunds amount=88947.5; Late refunds count=181; Late refunds amount=55393.9; Wrong_item refunds count=133; Wrong_item refunds amount=40845.5; Total refunds count=910; Total refunds amount=278660\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 1 (query_warehouse 1)\nmodel_calls: 3\ntokens: 13651 in, 1383 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 12436.197041010018,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "f30",
+      "tags": [],
+      "output": {
+        "output": "status: answered\ndisposition: published\nanswer: We have 1,500 customers across 8 countries. The US has the most with 302, then GB with 288, NL with 169 and AU with 161. CA, FR and PT each have 148, and IE has 136.\nnumbers: US customers=302; GB customers=288; NL customers=169; AU customers=161; CA, FR and PT customers (each)=148; IE customers=136; Total customers=1500; Countries=8\nproposals: none\nungrounded: none\npolicy: none\nrelevance: none\nschema: ok\ntool_calls: 2 (query_warehouse 2)\nmodel_calls: 4\ntokens: 20357 in, 1391 out\nstop: none\nfallback: none",
+        "retrieved": [],
+        "latency_ms": 15997.944041970186,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cost_usd": 0.0,
+        "cached": false,
+        "error": null
+      },
+      "scores": {
+        "key_value": {
+          "value": null,
+          "passed": null,
+          "reason": "case has no 'key_value'",
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        },
+        "grounded": {
+          "value": 1.0,
+          "passed": true,
+          "reason": null,
+          "judge_tokens": 0,
+          "judge_cost_usd": 0.0
+        }
+      }
+    }
+  ]
+}
