@@ -29,12 +29,15 @@ RATES = {
 
 def call_cost(c: dict[str, Any]) -> float:
     return (
-        c["input_tokens"] * RATES["input"]
-        + c["cache_creation_5m"] * RATES["cache_write_5m"]
-        + c["cache_creation_1h"] * RATES["cache_write_1h"]
-        + c["cache_read_input_tokens"] * RATES["cache_read"]
-        + c["output_tokens"] * RATES["output"]
-    ) / 1e6
+        float(
+            c["input_tokens"] * RATES["input"]
+            + c["cache_creation_5m"] * RATES["cache_write_5m"]
+            + c["cache_creation_1h"] * RATES["cache_write_1h"]
+            + c["cache_read_input_tokens"] * RATES["cache_read"]
+            + c["output_tokens"] * RATES["output"]
+        )
+        / 1e6
+    )
 
 
 def pct(xs: list[float], q: float) -> float:
@@ -46,7 +49,10 @@ def pct(xs: list[float], q: float) -> float:
 
 def summarise(path: Path) -> dict[str, Any]:
     calls = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    tot = lambda k: sum(c.get(k, 0) for c in calls)  # noqa: E731
+
+    def tot(k: str) -> Any:
+        return sum(c.get(k, 0) for c in calls)
+
     wall = [c["wall_ms"] for c in calls]
     api = [c["duration_api_ms"] for c in calls]
     cost = sum(call_cost(c) for c in calls)
