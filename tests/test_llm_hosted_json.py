@@ -502,12 +502,27 @@ async def wait_until(condition: Any, seconds: float = 10.0) -> bool:
     return False
 
 
-async def test_a_timeout_kills_the_process_and_raises(fake: FakeRunner) -> None:
+async def test_a_timeout_kills_the_process_and_raises(
+    fake: FakeRunner, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The pid comes from the parent's Process object, not from the fake's own
+    # record: under load the fake can take longer than the 0.5 s timeout to
+    # start, and is then killed before it writes calls.jsonl.
+    spawned: list[int] = []
+    real_exec = asyncio.create_subprocess_exec
+
+    async def recording_exec(*args: Any, **kwargs: Any) -> asyncio.subprocess.Process:
+        proc = await real_exec(*args, **kwargs)
+        if "--version" not in args:
+            spawned.append(proc.pid)
+        return proc
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", recording_exec)
     fake.plan({"sleep": 60, "stdout": result_event()})
     with pytest.raises(ModelError, match=r"timed out after 0\.5s"):
         await HostedJsonModel("m", timeout_s=0.5).chat(CONVERSATION, [])
-    pid = fake.calls[0]["pid"]
-    assert await wait_until(lambda: not alive(pid))
+    assert len(spawned) == 1
+    assert await wait_until(lambda: not alive(spawned[0]))
 
 
 async def test_cancelling_the_call_kills_the_process(fake: FakeRunner) -> None:
